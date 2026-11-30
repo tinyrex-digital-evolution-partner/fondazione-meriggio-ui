@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html><head>
+<script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js": "assets/js/react.production.min.js", "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "assets/js/react-dom.production.min.js"};</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>(function(){var M={"assets/img/logo-mark-dark.png":"rlogo_mark_dark","assets/img/villa-meriggio-01.jpg":"rvilla_meriggio_01","assets/img/villa-meriggio-08.jpg":"rvilla_meriggio_08","assets/img/VMG-7836.jpg":"rVMG_7836","assets/img/VMG-7278.jpg":"rVMG_7278","assets/img/logo-mark-light.png":"rlogo_mark_light","assets/img/villa-meriggio-02.jpg":"rvilla_meriggio_02","assets/img/VMG-7172.jpg":"rVMG_7172","assets/img/villa-meriggio-09.jpg":"rvilla_meriggio_09","assets/img/logo-full-light.png":"rlogo_full_light","assets/img/VMG-7841.jpg":"rVMG_7841","assets/img/villa-meriggio-05.jpg":"rvilla_meriggio_05","assets/img/VMG-7236.jpg":"rVMG_7236","assets/img/villa-meriggio-03.jpg":"rvilla_meriggio_03","assets/img/VMG-7298.jpg":"rVMG_7298","assets/img/villa-meriggio-04.jpg":"rvilla_meriggio_04","assets/img/VMG-7279.jpg":"rVMG_7279","assets/img/VMG-7307.jpg":"rVMG_7307","assets/img/villa-meriggio-06.jpg":"rvilla_meriggio_06","assets/img/VMG-7211.jpg":"rVMG_7211"};function fx(){var R=window.__resources;if(!R)return;document.querySelectorAll('img').forEach(function(i){var s=i.getAttribute('src');if(s&&M[s]&&R[M[s]]&&i.src!==R[M[s]])i.setAttribute('src',R[M[s]]);});}new MutationObserver(fx).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});document.addEventListener('DOMContentLoaded',fx);})();</script>
+
+<script src="assets/js/dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* vietnamese */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("assets/fonts/archivo-vietnamese.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("assets/fonts/archivo-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("assets/fonts/archivo-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+html,body{margin:0;padding:0;background:#F3F1EC;}
+*{box-sizing:border-box;}
+a{color:#45494E;text-decoration:none;}
+a:hover{color:#9C8752;}
+@keyframes mrRise{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes mrFade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes mrLineX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes mrLineY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes mrDraw{to{stroke-dashoffset:0}}
+@keyframes mrKen{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+@keyframes mrBob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes mrClipIn{from{clip-path:inset(81% calc(50% - 19.375vh) 19% calc(50% - 19.375vh))}}
+@keyframes mrOp{from{opacity:0}}
+@keyframes mrCell{0%{transform:scale(0);opacity:1}55%{transform:scale(1.08)}70%{transform:scale(.98)}80%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes mrPop{from{transform:scale(0)}to{transform:scale(1)}}
+</style>
+</helmet>
+
+<div lang="it" style="font-family:'Archivo',sans-serif;color:#2E3034;background:#F3F1EC;min-height:100vh;padding-left:76px;overflow-x:clip;">
+
+  <!-- Sidebar sinistra -->
+  <aside style="position:fixed;left:0;top:0;bottom:0;width:76px;z-index:40;background:#F3F1EC;border-right:1px solid rgba(69,73,78,.16);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0;">
+    <button sc-camel-on-click="{{ goHome }}" aria-label="Home" style="all:unset;cursor:pointer;width:26px;" style-hover="transform:rotate(-6deg)">
+      <img src="assets/img/logo-mark-dark.png" alt="Meriggio" style="display:block;width:100%;">
+    </button>
+    <button sc-camel-on-click="{{ openMenu }}" aria-label="Apri menu" style="all:unset;cursor:pointer;width:48px;height:48px;display:grid;grid-template-columns:repeat(2,9px);gap:5px;place-content:center;border-radius:50%;transition:transform .5s cubic-bezier(.3,1.6,.5,1), background .3s;" style-hover="background:#C9B680;transform:rotate(45deg) scale(1.08)">
+      <span style="width:9px;height:9px;background:#2E3034;"></span>
+      <span style="width:9px;height:9px;background:#2E3034;"></span>
+      <span style="width:9px;height:9px;background:#2E3034;"></span>
+      <span style="width:9px;height:9px;background:#C9B680;outline:1.5px solid #2E3034;outline-offset:-1.5px;"></span>
+    </button>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:18px;">
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:600;letter-spacing:.08em;text-align:center;">
+        <span style="color:#2E3034;">IT</span>
+        <span style="color:#8A8C8F;cursor:pointer;">EN</span>
+      </div>
+      <button style="all:unset;cursor:pointer;writing-mode:vertical-rl;transform:rotate(180deg);background:#45494E;color:#F3F1EC;padding:18px 12px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-stretch:110%;transition:background .3s, padding .4s cubic-bezier(.3,1.6,.5,1);" style-hover="background:#C9B680;color:#2E3034;padding:24px 12px">Prenota una visita</button>
+    </div>
+  </aside>
+
+  <!-- Selettore pagine (solo revisione) -->
+  <div style="position:fixed;top:14px;right:14px;z-index:60;display:flex;gap:2px;padding:3px;background:rgba(243,241,236,.92);border:1px solid rgba(69,73,78,.2);border-radius:999px;font-size:12px;font-weight:600;backdrop-filter:blur(6px);">
+    <button sc-camel-on-click="{{ goHome }}" style="all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:{{ homeTabBg }};color:{{ homeTabFg }};">Homepage</button>
+    <button sc-camel-on-click="{{ goFond }}" style="all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:{{ fondTabBg }};color:{{ fondTabFg }};">La Fondazione</button>
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <span style="width:1px;background:rgba(69,73,78,.2);margin:4px 4px;"></span>
+      <sc-for list="{{ popOpts }}" as="o" hint-placeholder-count="2">
+        <button sc-camel-on-click="{{ o.pick }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:{{ o.bg }};color:{{ o.fg }};"><span style="width:10px;height:10px;border-radius:50%;background:{{ o.hex }};outline:1.5px solid rgba(255,255,255,.7);"></span>{{ o.label }}</button>
+      </sc-for>
+    </sc-if>
+  </div>
+
+  <!-- ================= HOMEPAGE ================= -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+
+    <!-- Intro -->
+    <section id="home-stage" data-screen-label="Home · Intro e menu" style="position:relative;height:380vh;background:#F3F1EC;">
+    <div style="position:sticky;top:0;height:100vh;overflow:hidden;color:#45494E;">
+      <div data-h-photo="1" style="position:absolute;inset:0;overflow:hidden;background:#2E3034;clip-path:inset(19% calc(50% - 19.375vh) 19% calc(50% - 19.375vh));animation:mrOp .5s ease 1.2s backwards;">
+        <img data-h-img="1" src="assets/img/villa-meriggio-01.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:saturate(.95) brightness(.92);transform:scale(1.15);">
+        <div data-h-scrim="1" style="position:absolute;inset:0;background:#141618;opacity:.12;"></div>
+      </div>
+      <div data-h-mark="1" style="position:absolute;left:50%;top:50%;height:62vh;aspect-ratio:450 / 720;transform:translate(-50%,-50%);pointer-events:none;">
+        <svg sc-camel-view-box="0 0 450 720" style="width:100%;height:100%;overflow:visible;display:block;" fill="none" stroke="#F3F1EC" stroke-width="7">
+          <rect x="0" y="0" width="450" height="450" fill="#45494E" stroke="none" style="transform-box:fill-box;transform-origin:0% 100%;animation:mrCell 2s cubic-bezier(.3,1.5,.5,1) 0.1s both;"></rect>
+          <rect x="180" y="450" width="270" height="270" fill="{{ popHex }}" stroke="none" style="transform-box:fill-box;transform-origin:0% 0%;animation:mrCell 2s cubic-bezier(.3,1.5,.5,1) 0.22s both;"></rect>
+          <rect x="0" y="540" width="180" height="180" fill="#2E3034" stroke="none" style="transform-box:fill-box;transform-origin:100% 0%;animation:mrCell 2s cubic-bezier(.3,1.5,.5,1) 0.34s both;"></rect>
+          <rect x="0" y="450" width="90" height="90" fill="#45494E" stroke="none" style="transform-box:fill-box;transform-origin:100% 100%;animation:mrCell 2s cubic-bezier(.3,1.5,.5,1) 0.46s both;"></rect>
+          <rect x="90" y="450" width="90" height="90" fill="#C9B680" stroke="none" style="transform-box:fill-box;transform-origin:50% 50%;animation:mrCell 2s cubic-bezier(.3,1.5,.5,1) 0.56s both;"></rect>
+          <rect x="0" y="0" width="450" height="720" sc-camel-path-length="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:mrDraw .9s cubic-bezier(.6,0,.2,1) .8s forwards;"></rect>
+          <path d="M0 0 A450 450 0 0 1 450 450" sc-camel-path-length="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:mrDraw .8s cubic-bezier(.6,0,.2,1) 1s forwards;"></path>
+          <path d="M0 450 H450" sc-camel-path-length="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:mrDraw .6s cubic-bezier(.6,0,.2,1) 1.15s forwards;"></path>
+          <path d="M0 540 H90" sc-camel-path-length="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:mrDraw .4s cubic-bezier(.6,0,.2,1) 1.3s forwards;"></path>
+          <path d="M180 540 V720" sc-camel-path-length="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:mrDraw .4s cubic-bezier(.6,0,.2,1) 1.35s forwards;"></path>
+          <rect x="90" y="450" width="90" height="90" stroke="#C9B680" style="transform-box:fill-box;transform-origin:center;animation:mrPop .6s cubic-bezier(.3,1.6,.5,1) 1.7s both;"></rect>
+        </svg>
+      </div>
+      <div data-h-text="1" style="position:absolute;inset:0;padding:clamp(24px,3vw,48px);pointer-events:none;">
+        <div style="position:absolute;right:clamp(24px,3vw,48px);bottom:19vh;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#45494E;animation:mrFade .8s ease 2.2s both;">
+          <button sc-camel-on-click="{{ scrollToMenu }}" aria-label="Scorri al menu" style="all:unset;cursor:pointer;pointer-events:auto;color:#45494E;animation:mrBob 2.2s ease-in-out 3s infinite;"><svg width="36" height="40" sc-camel-view-box="0 0 40 44" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 6 L20 20 L36 6"></path><path d="M4 22 L20 36 L36 22"></path></svg></button>
+        </div>
+      </div>
+      <div data-h-stmt="1" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.2vw,20px);padding:0 clamp(24px,6vw,120px);color:#FFFFFF;pointer-events:none;opacity:0;">
+        <sc-for list="{{ expLines }}" as="x" hint-placeholder-count="2">
+          <div data-h-line="1" style="font-size:clamp(28px,3.8vw,68px);line-height:1.12;max-width:16em;font-weight:600;font-stretch:118%;letter-spacing:-.03em;text-wrap:balance;opacity:0;">{{ x.pre }} <sc-if value="{{ x.end }}" hint-placeholder-val="{{ true }}"><span style="position:relative;display:inline-block;white-space:nowrap;margin:.42em .12em .3em .42em;">un’esperienza<svg sc-camel-view-box="0 0 200 80" sc-camel-preserve-aspect-ratio="none" style="position:absolute;left:-10%;top:-30%;width:120%;height:162%;overflow:visible;pointer-events:none;" fill="none" stroke="{{ x.pen }}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path data-pen="1" sc-camel-path-length="1" d="M152 9 C118 2 52 3 20 20 C-2 32 4 58 44 69 C92 81 166 77 189 57 C203 43 194 20 140 13" style="stroke-dasharray:1;stroke-dashoffset:1;"></path></svg></span>.</sc-if></div>
+        </sc-for>
+      </div>
+    <div id="menu-blocchi" data-menu-layer="1" data-screen-label="Home · Menu a blocchi" style="position:absolute;inset:0;padding:12px;pointer-events:none;">
+      <div data-menu-bg="1" style="position:absolute;inset:0;background:#F3F1EC;opacity:0;"></div>
+      <div sc-camel-on-mouse-leave="{{ unhover }}" style="position:relative;height:100%;display:grid;grid-template-columns:{{ gridCols }};grid-template-rows:{{ gridRows }};grid-template-areas:'a b b d f' 'a c l d f' 'g c e e f';gap:12px;transition:grid-template-columns .7s cubic-bezier(.2,.8,.2,1), grid-template-rows .7s cubic-bezier(.2,.8,.2,1);">
+        <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="7">
+          <div data-stg="1" sc-camel-on-click="{{ t.onClick }}" sc-camel-on-mouse-enter="{{ t.enter }}" style="grid-area:{{ t.area }};position:relative;overflow:hidden;cursor:pointer;background:{{ t.bg }};min-width:0;min-height:0;will-change:transform;transition:background .5s;">
+            <img src="{{ t.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ t.pos }};mix-blend-mode:{{ t.blend }};filter:{{ t.filter }};opacity:{{ t.op }};transform:scale({{ t.scale }});transition:opacity .6s, transform 1.1s cubic-bezier(.2,.8,.2,1);">
+            <div style="position:absolute;left:0;right:0;top:0;padding:clamp(16px,1.6vw,30px);color:{{ t.ink }};font-size:clamp(18px,2.2vw,46px);line-height:.98;font-weight:600;font-stretch:112%;letter-spacing:-.02em;text-wrap:balance;hyphens:auto;overflow-wrap:break-word;">{{ t.label }}</div>
+            <div style="position:absolute;right:clamp(16px,1.6vw,30px);bottom:clamp(14px,1.4vw,26px);color:{{ t.ink }};font-size:clamp(28px,3vw,52px);line-height:1;font-weight:500;opacity:{{ t.arrowOp }};transform:translateX({{ t.arrowX }});transition:opacity .4s, transform .6s cubic-bezier(.3,1.6,.5,1);">→</div>
+          </div>
+        </sc-for>
+        <div data-stg="1" sc-camel-on-click="{{ goHome }}" sc-camel-on-mouse-enter="{{ hoverLogo }}" style="grid-area:l;background:#2E3034;display:flex;align-items:center;justify-content:center;cursor:pointer;min-height:0;min-width:0;color:#F3F1EC;will-change:transform;">
+          <svg sc-camel-view-box="-6 -6 462 732" style="height:62%;" fill="none" stroke="currentColor" stroke-width="22">
+            <rect x="0" y="0" width="450" height="720" sc-camel-path-length="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:mrDraw 1.4s cubic-bezier(.6,0,.2,1) .4s forwards;"></rect>
+            <path d="M0 0 A450 450 0 0 1 450 450" sc-camel-path-length="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:mrDraw 1.2s cubic-bezier(.6,0,.2,1) .9s forwards;"></path>
+            <path d="M0 450 H450" sc-camel-path-length="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:mrDraw .8s cubic-bezier(.6,0,.2,1) 1.1s forwards;"></path>
+            <path d="M0 540 H90 M180 540 V720" sc-camel-path-length="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:mrDraw .6s cubic-bezier(.6,0,.2,1) 1.3s forwards;"></path>
+            <rect x="90" y="450" width="90" height="90" stroke="#C9B680" style="transform-box:fill-box;transform-origin:center;transform:rotate({{ logoRot }});transition:transform .8s cubic-bezier(.3,1.6,.5,1);"></rect>
+          </svg>
+        </div>
+      </div>
+    </div>
+    </div>
+    </section>
+
+    <!-- Esperienze -->
+    <section id="esperienze" data-screen-label="Home · Esperienze" style="padding:clamp(80px,10vw,160px) clamp(24px,4vw,64px) clamp(48px,5vw,80px);background:#F3F1EC;color:#45494E;">
+      <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-bottom:clamp(40px,5vw,72px);">
+        <div data-reveal="up" style="grid-column:1 / span 3;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding-top:.9em;">Esperienze</div>
+        <h2 data-reveal="up" data-delay="100" style="grid-column:4 / -1;margin:0;font-size:clamp(36px,4.8vw,88px);line-height:1;font-weight:600;font-stretch:115%;letter-spacing:-.03em;text-wrap:balance;">Ogni visita alla Villa è fatta di tempo, luoghi e persone. Ci si arriva una prima volta, poi si torna per un incontro, un concerto, una sera in giardino.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:12px;">
+        <sc-for list="{{ expCards }}" as="c" hint-placeholder-count="2">
+          <a href="#" sc-camel-on-click="{{ c.go }}" data-reveal="clip" data-delay="{{ c.delay }}" style="position:relative;display:block;overflow:hidden;height:clamp(380px,56vh,620px);background:#2E3034;color:#FFFFFF;" style-hover="color:#FFFFFF">
+            <img src="{{ c.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95) brightness(.88);transition:transform 1.2s cubic-bezier(.2,.8,.2,1);">
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,24,.4) 0%,rgba(20,22,24,0) 40%,rgba(20,22,24,.6) 100%);"></div>
+            <div style="position:absolute;inset:0;padding:clamp(20px,2vw,32px);display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">{{ c.n }}</div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;">
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="font-size:clamp(32px,3.4vw,60px);line-height:.95;font-weight:600;font-stretch:118%;letter-spacing:-.03em;">{{ c.title }}</div>
+                  <p style="margin:0;max-width:24em;font-size:16px;line-height:1.45;font-weight:500;">{{ c.desc }}</p>
+                </div>
+                <span style="font-size:40px;line-height:1;">→</span>
+              </div>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- Crea il tuo percorso -->
+    <section id="esp-arrivo" data-screen-label="Home · Crea il tuo percorso" style="position:relative;padding:clamp(64px,8vw,128px) clamp(24px,4vw,64px);background:#F3F1EC;">
+      <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-bottom:clamp(40px,5vw,72px);">
+        <div data-reveal="up" style="grid-column:1 / span 7;display:flex;flex-direction:column;gap:18px;">
+          <div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#45494E;">Esperienze · 01 · Il primo arrivo</div>
+          <h2 style="margin:0;font-size:clamp(44px,6.4vw,112px);line-height:.92;font-weight:600;font-stretch:118%;letter-spacing:-.03em;color:#45494E;">Crea il tuo percorso</h2>
+        </div>
+        <p data-reveal="up" data-delay="150" style="grid-column:8 / span 5;margin:0;font-size:clamp(16px,1.3vw,20px);line-height:1.5;color:#45494E;text-wrap:pretty;">Il parco e la Villa si possono attraversare in tre modi. Scegli da dove cominciare: ogni percorso raccoglie appuntamenti, progetti e voci.</p>
+      </div>
+      <div data-reveal="up" sc-camel-on-mouse-leave="{{ unPacc }}" style="display:flex;gap:12px;height:clamp(440px,68vh,720px);">
+        <sc-for list="{{ paths }}" as="p" hint-placeholder-count="3">
+          <a href="#" sc-camel-on-mouse-enter="{{ p.enter }}" style="position:relative;flex:{{ p.flex }};min-width:0;overflow:hidden;background:{{ p.bg }};color:{{ p.ink }};transition:flex .8s cubic-bezier(.2,.8,.2,1);">
+            <img src="{{ p.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:{{ p.blend }};filter:{{ p.filter }};opacity:{{ p.op }};transform:scale({{ p.scale }});transition:opacity .6s, transform 1.2s cubic-bezier(.2,.8,.2,1);">
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,24,.42) 0%,rgba(20,22,24,0) 38%,rgba(20,22,24,.58) 100%);opacity:{{ p.gradOp }};transition:opacity .5s;"></div>
+            <div style="position:absolute;left:0;top:0;padding:clamp(20px,2vw,32px);font-size:clamp(40px,4.6vw,84px);line-height:.9;font-weight:600;font-stretch:118%;letter-spacing:-.03em;">{{ p.title }}</div>
+            <div style="position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,2vw,32px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;opacity:{{ p.descOp }};transform:translateY({{ p.descY }});transition:opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1);">
+              <p style="margin:0;max-width:22em;font-size:17px;line-height:1.45;font-weight:500;">{{ p.desc }}</p>
+              <span style="font-size:40px;line-height:1;">→</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- Prossimi eventi / Rassegne -->
+    <section id="esp-eventi" data-screen-label="Home · Prossimi eventi" style="background:#E9E6DF;color:#45494E;padding:clamp(64px,8vw,128px) clamp(24px,4vw,64px);">
+      <div data-reveal="up" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,64px);">
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">Esperienze · 02 · Gli eventi</div>
+          <h2 style="margin:0;font-size:clamp(44px,6.4vw,112px);line-height:.92;font-weight:600;font-stretch:118%;letter-spacing:-.03em;">Prossimi eventi</h2>
+        </div>
+        <a href="#" style="color:#45494E;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;">Tutta la programmazione →</a>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3vw,48px);">
+        <div data-reveal="clip" data-cover="#E9E6DF" style="position:relative;min-height:580px;overflow:hidden;background:#2E3034;">
+          <img src="assets/img/villa-meriggio-08.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:saturate(.92) brightness(.85);">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,24,.4) 0%,rgba(20,22,24,0) 35%,rgba(20,22,24,.65) 100%);"></div>
+          <div style="position:absolute;inset:0;padding:28px;display:flex;flex-direction:column;justify-content:space-between;color:#FFFFFF;">
+            <div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">Rassegna in evidenza</div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="font-size:clamp(40px,4.4vw,76px);line-height:.92;font-weight:600;font-stretch:118%;letter-spacing:-.03em;">Philosophica</div>
+              <p style="margin:0;font-size:16px;line-height:1.45;max-width:26em;color:#FFFFFF;">Incontri di filosofia sulla terrazza della Villa, nelle sere d'estate.</p>
+            </div>
+          </div>
+        </div>
+        <div sc-camel-on-mouse-leave="{{ unEv }}" style="display:flex;flex-direction:column;border-top:1px solid rgba(69,73,78,.25);">
+          <sc-for list="{{ events }}" as="e" hint-placeholder-count="4">
+            <a href="#" data-reveal="up" data-delay="{{ e.delay }}" sc-camel-on-mouse-enter="{{ e.enter }}" style="position:relative;display:block;border-bottom:1px solid rgba(69,73,78,.25);color:{{ e.ink }};overflow:hidden;">
+              <span style="position:absolute;inset:0;background:#C9B680;transform-origin:left;transform:scaleX({{ e.fill }});transition:transform .55s cubic-bezier(.7,0,.2,1);"></span>
+              <span style="position:relative;display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:24px;align-items:center;padding:26px 16px;transition:color .3s;">
+                <span style="display:flex;flex-direction:column;line-height:1;">
+                  <span style="font-size:46px;font-weight:600;font-stretch:118%;">{{ e.day }}</span>
+                  <span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-top:6px;">{{ e.month }}</span>
+                </span>
+                <span style="display:flex;flex-direction:column;gap:8px;min-width:0;">
+                  <span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:{{ e.tag }};">{{ e.series }}</span>
+                  <span style="font-size:clamp(20px,1.8vw,28px);font-weight:600;font-stretch:110%;line-height:1.15;">{{ e.title }}</span>
+                  <span style="font-size:14px;">{{ e.place }}</span>
+                </span>
+                <span style="font-size:28px;transform:translateX({{ e.arrowX }});transition:transform .5s cubic-bezier(.3,1.6,.5,1);">→</span>
+              </span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- ================= LA FONDAZIONE ================= -->
+  <sc-if value="{{ isFond }}" hint-placeholder-val="{{ false }}">
+
+    <nav style="position:fixed;right:0;top:0;bottom:0;width:200px;z-index:30;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 24px;background:rgba(243,241,236,.94);border-left:1px solid rgba(69,73,78,.12);">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#45494E;margin-bottom:12px;">In questa pagina</div>
+      <sc-for list="{{ anchors }}" as="n" hint-placeholder-count="4">
+        <button sc-camel-on-click="{{ n.onClick }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px;font-weight:{{ n.weight }};color:{{ n.color }};transition:color .3s;">
+          <span style="width:14px;height:14px;background:{{ n.dot }};transform:scale({{ n.dotScale }});transition:transform .5s cubic-bezier(.3,1.6,.5,1), background .3s;"></span>{{ n.label }}
+        </button>
+      </sc-for>
+    </nav>
+
+    <div style="padding-right:200px;">
+      <!-- Hero: sezione aurea -->
+      <section data-screen-label="Fondazione · Hero sezione aurea" style="background:#F3F1EC;color:#45494E;padding:clamp(16px,2vw,28px);">
+        <div style="position:relative;container-type:inline-size;width:100%;aspect-ratio:1618 / 1000;max-height:calc(100vh - 40px);margin:0 auto;max-width:calc((100vh - 40px) * 1.618);">
+          <div style="position:absolute;left:0.000%;top:0.00%;width:61.805%;height:100.00%;padding:6px;box-sizing:border-box;"><div style="position:relative;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,2vw,32px);box-sizing:border-box;">
+            <div style="display:flex;gap:12px;align-items:center;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;animation:mrFade .8s ease .1s both;"><span style="width:12px;height:12px;background:#45494E;"></span><span>Fondazione Meriggio</span></div>
+            <div style="align-self:flex-end;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:clamp(16px,2vw,28px);">
+              <h1 style="margin:0;font-size:clamp(26px,7.4cqw,150px);line-height:.86;font-weight:600;font-stretch:120%;letter-spacing:-.035em;">
+                <span style="display:block;overflow:hidden;"><span style="display:block;animation:mrRise 1s cubic-bezier(.2,.8,.2,1) .15s both;">La</span></span>
+                <span style="display:block;overflow:hidden;padding-bottom:.06em;"><span style="display:block;animation:mrRise 1s cubic-bezier(.2,.8,.2,1) .3s both;">Fondazione</span></span>
+              </h1>
+              <p style="margin:0;max-width:22em;font-size:clamp(13px,1.3cqw,20px);line-height:1.45;animation:mrFade 1s ease .7s both;">Chi siamo, dove siamo, perché apriamo la Villa. Testo introduttivo da definire con la Fondazione.</p>
+              <button sc-camel-on-click="{{ toManifesto }}" aria-label="Scorri" style="all:unset;cursor:pointer;color:#45494E;animation:mrBob 2.2s ease-in-out 1.6s infinite;"><svg width="36" height="40" sc-camel-view-box="0 0 40 44" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 6 L20 20 L36 6"></path><path d="M4 22 L20 36 L36 22"></path></svg></button>
+            </div>
+          </div></div>
+          <div style="position:absolute;left:61.805%;top:0.00%;width:38.195%;height:61.80%;padding:6px;box-sizing:border-box;"><div data-reveal="clip" style="width:100%;height:100%;overflow:hidden;background:#2E3034;"><img src="assets/img/VMG-7836.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.95);"></div></div>
+          <div style="position:absolute;left:76.391%;top:61.80%;width:23.609%;height:38.20%;padding:6px;box-sizing:border-box;"><div data-reveal="clip" data-delay="150" style="width:100%;height:100%;overflow:hidden;background:#2E3034;"><img src="assets/img/VMG-7278.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.95);"></div></div>
+          <div style="position:absolute;left:61.805%;top:76.40%;width:14.586%;height:23.60%;padding:6px;box-sizing:border-box;"><div data-reveal="pop" data-delay="300" style="width:100%;height:100%;background:#45494E;display:flex;align-items:center;justify-content:center;transform-origin:top right;"><img src="assets/img/logo-mark-light.png" alt="" style="height:62%;display:block;"></div></div>
+          <div style="position:absolute;left:61.805%;top:61.80%;width:14.586%;height:14.60%;padding:6px;box-sizing:border-box;"><div data-reveal="pop" data-delay="420" style="width:100%;height:100%;background:#C9B680;transform-origin:bottom right;"></div></div>
+          <svg sc-camel-view-box="0 0 1618 1000" sc-camel-preserve-aspect-ratio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;" fill="none" stroke-width="2">
+            <path d="M0 1000 A1000 1000 0 0 1 1000 0" stroke="#45494E" sc-camel-path-length="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:mrDraw 1.6s cubic-bezier(.6,0,.2,1) .4s forwards;"></path>
+            <path d="M1000 0 A618 618 0 0 1 1618 618 A382 382 0 0 1 1236 1000 A236 236 0 0 1 1000 764 A146 146 0 0 1 1146 618" stroke="#F3F1EC" sc-camel-path-length="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:mrDraw 1.4s cubic-bezier(.4,0,.2,1) 1.6s forwards;"></path>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Introduzione: le parole si riempiono scorrendo -->
+      <section id="intro-fond" data-screen-label="Fondazione · Introduzione" style="padding:clamp(96px,14vw,220px) clamp(24px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;">
+        <div data-reveal="up" style="grid-column:1 / span 2;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#45494E;padding-top:.8em;">In breve</div>
+        <p data-fill="1" style="grid-column:3 / -1;margin:0;font-size:clamp(32px,4.4vw,80px);line-height:1.06;font-weight:600;font-stretch:112%;letter-spacing:-.02em;color:rgba(69,73,78,.16);display:flex;flex-wrap:wrap;column-gap:.25em;">
+          <sc-for list="{{ stmtWords }}" as="w" hint-placeholder-count="18"><span data-w="1" style="transition:color .3s;">{{ w }}</span></sc-for>
+        </p>
+      </section>
+
+      <!-- Foto che si apre a tutto schermo -->
+      <section data-grow="1" data-screen-label="Fondazione · Apertura sulla Villa" style="position:relative;height:220vh;">
+        <div style="position:sticky;top:0;height:100vh;overflow:hidden;">
+          <div data-grow-box="1" style="position:absolute;inset:0;overflow:hidden;background:#2E3034;clip-path:inset(19.1% 19.1% 19.1% 19.1%);">
+            <img src="assets/img/villa-meriggio-01.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block;filter:saturate(.92) brightness(.85);transform:scale(1.25);">
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,24,0) 45%,rgba(20,22,24,.6) 100%);"></div>
+          </div>
+          <div data-grow-cap="1" style="position:absolute;left:clamp(28px,3.5vw,56px);right:clamp(28px,3.5vw,56px);bottom:clamp(28px,3.5vw,56px);color:#FFFFFF;opacity:0;font-size:clamp(36px,5vw,96px);line-height:.95;font-weight:600;font-stretch:118%;letter-spacing:-.03em;max-width:12em;text-wrap:balance;">Arte, natura e persone condividono la stessa ora.</div>
+        </div>
+      </section>
+
+      <!-- Manifesto -->
+      <section id="manifesto" data-screen-label="Fondazione · Manifesto" style="padding:clamp(64px,8vw,128px) clamp(24px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;">
+        <div style="grid-column:1 / span 4;">
+          <div style="position:sticky;top:48px;display:flex;flex-direction:column;gap:28px;">
+            <h2 data-reveal="up" style="margin:0;font-size:clamp(44px,5.6vw,100px);line-height:.92;font-weight:600;font-stretch:118%;letter-spacing:-.03em;color:#45494E;">Mani­festo</h2>
+            <p data-reveal="up" data-delay="120" style="margin:0;font-size:18px;line-height:1.5;color:#45494E;max-width:18em;">I cinque principi della Fondazione in forma breve.</p>
+          </div>
+        </div>
+        <div sc-camel-on-mouse-leave="{{ unRow }}" style="grid-column:5 / span 8;border-top:1px solid rgba(69,73,78,.25);">
+          <sc-for list="{{ principles }}" as="m" hint-placeholder-count="5">
+            <div data-reveal="up" data-delay="{{ m.delay }}" sc-camel-on-mouse-enter="{{ m.enter }}" style="position:relative;overflow:hidden;border-bottom:1px solid rgba(69,73,78,.25);cursor:default;">
+              <div style="position:absolute;inset:0;background:{{ m.bg }};transform-origin:bottom;transform:scaleY({{ m.fill }});transition:transform .55s cubic-bezier(.7,0,.2,1);"></div>
+              <div style="position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:baseline;padding:clamp(24px,2.4vw,40px) 20px;color:{{ m.ink }};transition:color .35s;">
+                <span style="font-size:15px;font-weight:700;color:{{ m.num }};">{{ m.n }}</span>
+                <span style="font-size:clamp(28px,3vw,54px);line-height:1;font-weight:600;font-stretch:115%;letter-spacing:-.02em;">{{ m.title }}</span>
+                <span style="font-size:16px;line-height:1.5;">{{ m.text }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- Chi siamo -->
+      <section id="chi-siamo" data-screen-label="Fondazione · Chi siamo" style="background:#C9B680;color:#45494E;padding:clamp(64px,8vw,128px) clamp(24px,4vw,64px);">
+        <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-bottom:clamp(48px,6vw,88px);">
+          <h2 data-reveal="up" style="grid-column:1 / span 6;margin:0;font-size:clamp(44px,6.4vw,112px);line-height:.92;font-weight:600;font-stretch:118%;letter-spacing:-.03em;">Chi siamo</h2>
+          <p data-reveal="up" data-delay="150" style="grid-column:7 / span 6;margin:0;align-self:end;font-size:clamp(17px,1.4vw,22px);line-height:1.5;text-wrap:pretty;">Presentazione della Fondazione: origine, missione e il rapporto con la Villa e con il territorio. Testo da definire con la Fondazione.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:clamp(48px,6vw,88px);">
+          <sc-for list="{{ people }}" as="b" hint-placeholder-count="2">
+            <div data-reveal="clip" data-cover="#C9B680" data-delay="{{ b.delay }}" style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);background:{{ b.bg }};color:{{ b.ink }};min-height:380px;">
+              <div style="background:repeating-linear-gradient(135deg,rgba(0,0,0,.12) 0 2px,transparent 2px 12px);display:flex;align-items:flex-end;padding:16px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;">Ritratto</div>
+              <div style="padding:28px;display:flex;flex-direction:column;gap:10px;">
+                <span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">{{ b.role }}</span>
+                <span style="font-size:clamp(28px,2.6vw,46px);line-height:.95;font-weight:600;font-stretch:115%;letter-spacing:-.02em;">{{ b.name }}</span>
+                <p style="margin:auto 0 0;font-size:15px;line-height:1.5;">Bio breve. Percorso, ruolo nella Fondazione e legame con la Villa.</p>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;">
+          <h3 data-reveal="up" style="grid-column:1 / span 4;margin:0;font-size:clamp(28px,2.6vw,46px);font-weight:600;font-stretch:115%;line-height:1;">I 5 impegni</h3>
+          <div style="grid-column:5 / span 8;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;">
+            <sc-for list="{{ commitments }}" as="c" hint-placeholder-count="5">
+              <div data-reveal="up" data-delay="{{ c.delay }}" style="display:flex;flex-direction:column;gap:12px;">
+                <span style="width:44px;height:44px;background:#45494E;color:#F3F1EC;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;">{{ c.n }}</span>
+                <span style="font-size:15px;line-height:1.35;font-weight:500;">{{ c.text }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <!-- La Villa -->
+      <section id="la-villa" data-screen-label="Fondazione · La Villa" style="padding:clamp(64px,8vw,128px) clamp(24px,4vw,64px);">
+        <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-bottom:clamp(40px,5vw,72px);">
+          <h2 data-reveal="up" style="grid-column:1 / span 6;margin:0;font-size:clamp(44px,6.4vw,112px);line-height:.92;font-weight:600;font-stretch:118%;letter-spacing:-.03em;color:#45494E;">La Villa</h2>
+          <p data-reveal="up" data-delay="150" style="grid-column:7 / span 6;margin:0;align-self:end;font-size:clamp(17px,1.4vw,22px);line-height:1.5;color:#45494E;text-wrap:pretty;">Storia della dimora, restauro e paesaggio. Testo da definire con la Fondazione.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(140px,14vw,240px);gap:12px;">
+          <div data-reveal="clip" style="grid-column:span 4;grid-row:span 2;overflow:hidden;background:#45494E;"><img src="assets/img/villa-meriggio-01.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div data-reveal="clip" data-delay="120" style="grid-column:span 2;grid-row:span 3;overflow:hidden;background:#2E3034;"><img src="assets/img/villa-meriggio-02.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div data-reveal="clip" style="grid-column:span 2;grid-row:span 2;overflow:hidden;background:#6F8C5A;"><img src="assets/img/VMG-7172.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div data-reveal="clip" data-delay="120" style="grid-column:span 2;grid-row:span 2;overflow:hidden;background:#B6A5D4;"><img src="assets/img/VMG-7836.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div data-reveal="clip" data-delay="240" style="grid-column:span 2;grid-row:span 1;overflow:hidden;background:#7B3D5F;"><img src="assets/img/villa-meriggio-09.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        </div>
+
+        <!-- Il segno / origine del nome -->
+        <div style="margin-top:12px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:#2E3034;color:#F3F1EC;">
+          <div style="position:relative;min-height:560px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+            <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(243,241,236,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(243,241,236,.08) 1px,transparent 1px);background-size:40px 40px;"></div>
+            <svg data-reveal="draw" sc-camel-view-box="-60 -60 570 840" style="position:relative;height:440px;max-height:80%;" fill="none" stroke="#F3F1EC" stroke-width="8">
+              <path data-path="1" d="M-60 450 H510" stroke="rgba(201,182,128,.45)" stroke-width="2" sc-camel-path-length="1"></path>
+              <path data-path="1" d="M450 -60 V780" stroke="rgba(201,182,128,.45)" stroke-width="2" sc-camel-path-length="1"></path>
+              <path data-path="1" d="M0 450 A450 450 0 0 1 450 0" stroke="rgba(201,182,128,.45)" stroke-width="2" sc-camel-path-length="1"></path>
+              <rect data-path="1" x="0" y="0" width="450" height="720" sc-camel-path-length="1"></rect>
+              <path data-path="1" d="M0 0 A450 450 0 0 1 450 450" sc-camel-path-length="1"></path>
+              <path data-path="1" d="M0 450 H450" sc-camel-path-length="1"></path>
+              <path data-path="1" d="M0 540 H90" sc-camel-path-length="1"></path>
+              <path data-path="1" d="M180 540 V720" sc-camel-path-length="1"></path>
+              <rect data-path="1" x="90" y="450" width="90" height="90" stroke="#C9B680" sc-camel-path-length="1"></rect>
+            </svg>
+          </div>
+          <div style="padding:clamp(28px,3vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:32px;">
+            <div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#DADBDC;">Origine del nome</div>
+            <div data-reveal="up" style="display:flex;flex-direction:column;gap:16px;">
+              <div style="font-size:clamp(34px,3.4vw,60px);line-height:.95;font-weight:600;font-stretch:118%;letter-spacing:-.03em;">Meriggio</div>
+              <p style="margin:0;font-size:16px;line-height:1.55;color:#DADBDC;">Il segno nasce dalla sezione aurea: un rettangolo che si divide in quadrati, con l'ora del meriggio al centro. Testo sull'origine del nome da definire.</p>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div data-reveal="pop" style="height:64px;background:#45494E;border:1px solid rgba(243,241,236,.3);transform-origin:bottom left;"></div><span style="font-size:12px;color:#DADBDC;">Antracite · RAL 7024</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div data-reveal="pop" data-delay="120" style="height:64px;background:#C9B680;transform-origin:bottom left;"></div><span style="font-size:12px;color:#DADBDC;">Oro Meriggio</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div data-reveal="pop" data-delay="240" style="height:64px;background:#F3F1EC;transform-origin:bottom left;"></div><span style="font-size:12px;color:#DADBDC;">Calce</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filosofia del Meriggio -->
+      <section id="filosofia" data-screen-label="Fondazione · Filosofia" style="padding:0 clamp(24px,4vw,64px) clamp(64px,8vw,128px);">
+        <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-bottom:clamp(40px,5vw,72px);padding-top:clamp(32px,4vw,64px);">
+          <h2 data-reveal="up" style="grid-column:1 / span 8;margin:0;font-size:clamp(44px,6.4vw,112px);line-height:.92;font-weight:600;font-stretch:118%;letter-spacing:-.03em;color:#45494E;">Filosofia del Meriggio</h2>
+          <p data-reveal="up" data-delay="150" style="grid-column:9 / span 4;margin:0;align-self:end;font-size:18px;line-height:1.5;color:#45494E;">I quattro orientamenti.</p>
+        </div>
+        <div data-reveal="up" sc-camel-on-mouse-leave="{{ unAcc }}" style="display:flex;gap:12px;height:clamp(420px,62vh,640px);">
+          <sc-for list="{{ orientations }}" as="o" hint-placeholder-count="4">
+            <div sc-camel-on-mouse-enter="{{ o.enter }}" style="position:relative;flex:{{ o.flex }};min-width:0;overflow:hidden;background:{{ o.bg }};color:{{ o.ink }};transition:flex .8s cubic-bezier(.2,.8,.2,1);">
+              <img src="{{ o.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:{{ o.blend }};filter:{{ o.filter }};opacity:{{ o.op }};transform:scale({{ o.scale }});transition:opacity .6s, transform 1.2s cubic-bezier(.2,.8,.2,1);">
+              <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,24,.42) 0%,rgba(20,22,24,0) 38%,rgba(20,22,24,.58) 100%);opacity:{{ o.gradOp }};transition:opacity .5s;"></div>
+            <div style="position:absolute;inset:0;padding:clamp(18px,1.8vw,28px);display:flex;flex-direction:column;justify-content:space-between;">
+                <span style="font-size:clamp(40px,4vw,72px);line-height:.9;font-weight:600;font-stretch:118%;">{{ o.n }}</span>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <span style="font-size:clamp(22px,2.2vw,38px);line-height:1;font-weight:600;font-stretch:115%;letter-spacing:-.02em;">{{ o.title }}</span>
+                  <span style="font-size:15px;line-height:1.45;max-width:22em;opacity:{{ o.descOp }};transform:translateY({{ o.descY }});transition:opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1);">Descrizione breve dell'orientamento: due o tre righe che spiegano il senso.</span>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <!-- ================= FOOTER ================= -->
+  <footer data-screen-label="Footer" style="background:#2E3034;color:#F3F1EC;padding-right:{{ footerPadRight }};">
+    <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:clamp(48px,6vw,88px) clamp(24px,4vw,64px) 32px;">
+      <div style="grid-column:1 / span 4;display:flex;flex-direction:column;gap:20px;">
+        <img src="assets/img/logo-full-light.png" alt="Meriggio" style="width:72px;display:block;">
+        <div style="font-size:14px;line-height:1.6;color:#C8C9CA;">Fondazione Villa Meriggio<br>Indirizzo, CAP Città<br>info@villameriggio.it · +39 000 000 0000</div>
+      </div>
+      <div style="grid-column:6 / span 4;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;font-size:15px;">
+        <a href="#" style="color:#F3F1EC;">La Fondazione</a>
+        <a href="#" style="color:#F3F1EC;">Esperienze</a>
+        <a href="#" style="color:#F3F1EC;">Programmazione culturale</a>
+        <a href="#" style="color:#F3F1EC;">Community &amp; Sostegno</a>
+        <a href="#" style="color:#F3F1EC;">Progetti &amp; Collaborazioni</a>
+        <a href="#" style="color:#F3F1EC;">Ospitalità</a>
+        <a href="#" style="color:#F3F1EC;">Contattaci</a>
+      </div>
+      <div style="grid-column:11 / span 2;display:flex;flex-direction:column;gap:8px;font-size:15px;">
+        <a href="#" style="color:#F3F1EC;">Instagram</a>
+        <a href="#" style="color:#F3F1EC;">Facebook</a>
+        <a href="#" style="color:#F3F1EC;">YouTube</a>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px clamp(24px,4vw,64px);border-top:1px solid rgba(243,241,236,.15);font-size:12px;color:#A9ABAD;">
+      <span>© 2026 Fondazione Villa Meriggio</span>
+      <div style="display:flex;gap:20px;"><a href="#" style="color:#A9ABAD;">Privacy policy</a><a href="#" style="color:#A9ABAD;">Cookie policy</a><a href="#" style="color:#A9ABAD;">Preferenze cookie</a></div>
+    </div>
+    <button sc-camel-on-click="{{ openMenu }}" style="all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box;padding:clamp(28px,3vw,48px) clamp(24px,4vw,64px);background:#C9B680;color:#2E3034;transition:padding .5s cubic-bezier(.3,1.6,.5,1);" style-hover="padding-top:64px;padding-bottom:64px">
+      <span style="font-size:clamp(36px,5vw,88px);line-height:1;font-weight:600;font-stretch:118%;letter-spacing:-.03em;">Torna al menu</span>
+      <svg width="40" height="44" sc-camel-view-box="0 0 40 44" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 38 L20 24 L36 38"></path><path d="M4 22 L20 8 L36 22"></path></svg>
+    </button>
+  </footer>
+
+  <!-- ================= MENU OVERLAY ================= -->
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="Menu principale" style="position:fixed;inset:0;z-index:80;background:#F3F1EC;padding:12px;display:flex;flex-direction:column;gap:12px;animation:mrFade .35s ease both;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 8px;">
+        <span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#45494E;">Menu · Esc per chiudere</span>
+        <button sc-camel-on-click="{{ closeMenu }}" aria-label="Chiudi menu" style="all:unset;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#45494E;color:#F3F1EC;font-size:20px;transition:transform .5s cubic-bezier(.3,1.6,.5,1), background .3s;" style-hover="background:#C9B680;color:#2E3034;transform:rotate(90deg)">✕</button>
+      </div>
+      <div sc-camel-on-mouse-leave="{{ unhover }}" style="flex:1;min-height:0;display:grid;grid-template-columns:{{ gridCols }};grid-template-rows:{{ gridRows }};grid-template-areas:'a b b d f' 'a c l d f' 'g c e e f';gap:12px;transition:grid-template-columns .7s cubic-bezier(.2,.8,.2,1), grid-template-rows .7s cubic-bezier(.2,.8,.2,1);">
+        <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="7">
+          <div sc-camel-on-click="{{ t.onClick }}" sc-camel-on-mouse-enter="{{ t.enter }}" style="grid-area:{{ t.area }};position:relative;overflow:hidden;cursor:pointer;background:{{ t.bg }};min-width:0;min-height:0;outline:{{ t.current }};outline-offset:-5px;">
+            <img src="{{ t.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ t.pos }};mix-blend-mode:{{ t.blend }};filter:{{ t.filter }};opacity:{{ t.op }};transform:scale({{ t.scale }});transition:opacity .6s, transform 1.1s cubic-bezier(.2,.8,.2,1);">
+            <div style="position:absolute;left:0;right:0;top:0;padding:clamp(16px,1.6vw,30px);color:{{ t.ink }};font-size:clamp(18px,2.2vw,46px);line-height:.98;font-weight:600;font-stretch:112%;letter-spacing:-.02em;text-wrap:balance;hyphens:auto;overflow-wrap:break-word;">{{ t.label }}</div>
+            <div style="position:absolute;right:clamp(16px,1.6vw,30px);bottom:clamp(14px,1.4vw,26px);color:{{ t.ink }};font-size:clamp(28px,3vw,52px);line-height:1;opacity:{{ t.arrowOp }};transform:translateX({{ t.arrowX }});transition:opacity .4s, transform .6s cubic-bezier(.3,1.6,.5,1);">→</div>
+          </div>
+        </sc-for>
+        <div sc-camel-on-click="{{ goHome }}" sc-camel-on-mouse-enter="{{ hoverLogo }}" style="grid-area:l;background:#2E3034;display:flex;align-items:center;justify-content:center;cursor:pointer;min-height:0;min-width:0;">
+          <img src="assets/img/logo-mark-light.png" alt="Meriggio" style="height:62%;display:block;">
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- Transizione: il blocco cliccato si espande a tutto schermo -->
+  <sc-if value="{{ trOn }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;z-index:90;left:{{ trLeft }};top:{{ trTop }};width:{{ trW }};height:{{ trH }};background:{{ trBg }};color:{{ trInk }};opacity:{{ trOp }};overflow:hidden;transition:left .75s cubic-bezier(.7,0,.2,1), top .75s cubic-bezier(.7,0,.2,1), width .75s cubic-bezier(.7,0,.2,1), height .75s cubic-bezier(.7,0,.2,1), opacity .5s ease;pointer-events:none;">
+      <div style="padding:{{ trPad }};font-size:{{ trFont }};line-height:.9;font-weight:600;font-stretch:118%;letter-spacing:-.03em;transition:font-size .75s cubic-bezier(.7,0,.2,1), padding .75s cubic-bezier(.7,0,.2,1);">{{ trLabel }}</div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;heroColor&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Blu Klein&quot;,&quot;Petrol&quot;],&quot;default&quot;:&quot;Blu Klein&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;photoFilter&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Colore&quot;,&quot;Antracite&quot;],&quot;default&quot;:&quot;Colore&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { page: 'home', menu: false, active: 'manifesto', hov: null, row: null, acc: null, pacc: null, ev: null, tr: null, pop: null };
+
+  autoAdvance() {
+    const st = document.getElementById('home-stage');
+    if (!st || window.scrollY > 10 || this.state.page !== 'home') return;
+    const H = st.firstElementChild.offsetHeight, to = st.offsetTop + .55 * (st.offsetHeight - H), from = window.scrollY, t0 = performance.now(), D = 1900;
+    let stop = false; const cancel = () => { stop = true; };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => window.addEventListener(ev, cancel, { once: true, passive: true }));
+    const step = now => { if (stop) return; const t = Math.min(1, (now - t0) / D), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; window.scrollTo(0, from + (to - from) * e); if (t < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+
+  componentDidMount() {
+    this._auto = setTimeout(() => this.autoAdvance(), 2900);
+    this.onKey = e => { if (e.key === 'Escape') this.setState({ menu: false }); };
+    this.onScroll = () => {
+      const vh = window.innerHeight, cl = v => Math.max(0, Math.min(1, v));
+      const st = document.getElementById('home-stage');
+      if (st) {
+        const r = st.getBoundingClientRect(), p = cl(-r.top / (r.height - vh));
+        const vw = st.firstElementChild.offsetWidth, H = st.firstElementChild.offsetHeight;
+        const p1 = cl(p / .28), e1 = p1 < .5 ? 2 * p1 * p1 : 1 - Math.pow(-2 * p1 + 2, 2) / 2, k = 1 - e1;
+        const mw = .62 * H * 450 / 720, mh = .62 * H, S = 1 + (Math.max(vw / mw, H / mh) * 1.04 - 1) * e1;
+        const ph = st.querySelector('[data-h-photo]');
+        if (ph) { const ty = (H - mh) / 2 * k, tx = (vw - mw) / 2 * k; ph.style.clipPath = 'inset(' + ty + 'px ' + tx + 'px ' + ty + 'px ' + tx + 'px)'; }
+        const im = st.querySelector('[data-h-img]'); if (im) im.style.transform = 'scale(' + (1.15 - .15 * e1) + ')';
+        const p2 = cl((p - .28) / .3);
+        const sc = st.querySelector('[data-h-scrim]'); if (sc) sc.style.opacity = .12 + .38 * cl(p2 * 2);
+        const mk = st.querySelector('[data-h-mark]');
+        if (mk) { mk.style.transform = 'translate(-50%,-50%) scale(' + S + ')'; mk.style.opacity = 1 - .55 * e1; const sv = mk.querySelector('svg'); if (sv) sv.style.strokeWidth = 7 / S * (1 + e1 * .4); }
+        const tx2 = st.querySelector('[data-h-text]'); if (tx2) { tx2.style.opacity = 1 - cl(p1 * 2.5); tx2.style.transform = 'translateY(' + (-cl(p1 * 2.5) * 40) + 'px)'; }
+        const sm = st.querySelector('[data-h-stmt]');
+        if (sm) { sm.style.opacity = p2 > 0 ? 1 : 0; sm.querySelectorAll('[data-h-line]').forEach((l, i) => { const q = cl(p2 * 2.2 - i * .7), out = cl((p - .62) / .1); l.style.opacity = q * (1 - out); l.style.transform = 'translateY(' + ((1 - q) * 60 - out * 40) + 'px)'; const pen = l.querySelector('[data-pen]'); if (pen) pen.style.strokeDashoffset = 1 - cl((q - .55) / .45); }); }
+        st.querySelectorAll('[data-stg]').forEach((t, i) => {
+          const q = cl((p - .6 - i * .025) / .17), e = 1 - Math.pow(1 - q, 3);
+          t.style.transform = 'translateY(' + ((1 - e) * 110) + 'vh) rotate(' + ((1 - e) * (i % 2 ? 6 : -6)) + 'deg)';
+        });
+        const mb = st.querySelector('[data-menu-bg]'); if (mb) mb.style.opacity = cl((p - .64) / .08);
+        const layer = st.querySelector('[data-menu-layer]'); if (layer) layer.style.pointerEvents = p > .95 ? 'auto' : 'none';
+      }
+      document.querySelectorAll('[data-fill]').forEach(el => {
+        const r = el.getBoundingClientRect(), p = cl((vh * .8 - r.top) / (r.height + vh * .2));
+        const sp = el.querySelectorAll('[data-w]'), n = sp.length;
+        sp.forEach((s, i) => { s.style.color = i < p * n * 1.15 ? '#45494E' : 'rgba(69,73,78,.16)'; });
+      });
+      document.querySelectorAll('[data-grow]').forEach(el => {
+        const r = el.getBoundingClientRect(), p = cl(-r.top / (r.height - vh)), e = 1 - Math.pow(1 - cl(p / .75), 2), k = 1 - e;
+        const box = el.querySelector('[data-grow-box]');
+        if (box) { box.style.clipPath = 'inset(' + k * 19.1 + '% ' + k * 19.1 + '% ' + k * 19.1 + '% ' + k * 19.1 + '%)'; const im = box.querySelector('img'); if (im) im.style.transform = 'scale(' + (1.25 - e * .25) + ')'; }
+        const cap = el.querySelector('[data-grow-cap]'), c = cl((p - .6) / .3);
+        if (cap) { cap.style.opacity = c; cap.style.transform = 'translateY(' + (1 - c) * 40 + 'px)'; }
+      });
+      if (this.state.page !== 'fondazione') return;
+      let cur = 'manifesto';
+      for (const id of ['manifesto', 'chi-siamo', 'la-villa', 'filosofia']) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.45) cur = id;
+      }
+      if (cur !== this.state.active) this.setState({ active: cur });
+    };
+    window.addEventListener('keydown', this.onKey);
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    setTimeout(() => { this.setupReveal(); this.onScroll(); }, 50);
+  }
+  componentDidUpdate() { clearTimeout(this._rv); this._rv = setTimeout(() => { this.setupReveal(); this.onScroll(); }, 60); }
+  componentWillUnmount() {
+    clearTimeout(this._auto);
+    window.removeEventListener('keydown', this.onKey);
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onScroll);
+    if (this.io) this.io.disconnect();
+  }
+
+  setupReveal() {
+    if (!this.io) this.io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target; this.io.unobserve(el);
+      setTimeout(() => this.show(el), +el.dataset.delay || 0);
+    }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('[data-reveal]:not([data-rv])').forEach(el => {
+      el.setAttribute('data-rv', '1'); this.hide(el); this.io.observe(el);
+    });
+  }
+  hide(el) {
+    const t = el.dataset.reveal;
+    if (t === 'up') { el.style.opacity = 0; el.style.transform = 'translateY(70px)'; }
+    else if (t === 'clip') {
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      el.style.overflow = 'hidden';
+      const cv = document.createElement('div'); cv.setAttribute('data-cover', '1');
+      cv.style.cssText = 'position:absolute;inset:0;z-index:5;background:' + (el.dataset.cover || '#F3F1EC') + ';transform-origin:top;pointer-events:none;';
+      el.appendChild(cv);
+      const i = el.querySelector('img'); if (i) i.style.transform = 'scale(1.3)';
+    }
+    else if (t === 'pop') { el.style.transform = 'scale(0)'; }
+    else if (t === 'draw') el.querySelectorAll('[data-path]').forEach(p => { p.style.strokeDasharray = '1'; p.style.strokeDashoffset = '1'; });
+  }
+  show(el) {
+    const t = el.dataset.reveal, ease = 'cubic-bezier(.2,.8,.2,1)';
+    if (t === 'up') { el.style.transition = `opacity .9s ${ease}, transform 1.1s ${ease}`; el.style.opacity = 1; el.style.transform = 'none'; }
+    else if (t === 'clip') {
+      const cv = el.querySelector('[data-cover]'); if (cv) { cv.style.transition = 'transform 1.1s cubic-bezier(.7,0,.2,1)'; cv.style.transform = 'scaleY(0)'; setTimeout(() => cv.remove(), 1300); }
+      const i = el.querySelector('img'); if (i) { i.style.transition = 'transform 1.8s cubic-bezier(.2,.8,.2,1)'; i.style.transform = 'scale(1)'; }
+    }
+    else if (t === 'pop') { el.style.transition = 'transform .8s cubic-bezier(.3,1.6,.5,1)'; el.style.transform = 'scale(1)'; }
+    else if (t === 'draw') el.querySelectorAll('[data-path]').forEach((p, i) => {
+      p.style.transition = `stroke-dashoffset 1.4s cubic-bezier(.6,0,.2,1) ${i * 0.22}s`; p.style.strokeDashoffset = '0';
+    });
+  }
+
+  go(page) { this.setState({ page, menu: false, active: 'manifesto' }); window.scrollTo(0, 0); }
+  scrollToId(id) {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' });
+  }
+  expand(el, t) {
+    const r = el.getBoundingClientRect();
+    this.setState({ hov: null, tr: { x: r.left, y: r.top, w: r.width, h: r.height, bg: t.bg, ink: t.ink, label: t.label, phase: 0 } });
+    requestAnimationFrame(() => requestAnimationFrame(() => this.setState(s => ({ tr: { ...s.tr, phase: 1 } }))));
+    setTimeout(() => {
+      if (t.target) this.go(t.target); else this.setState({ menu: false });
+      this.setState(s => ({ tr: s.tr && { ...s.tr, phase: 2 } }));
+    }, 800);
+    setTimeout(() => this.setState({ tr: null }), 1400);
+  }
+
+  look(mode, c, on) {
+    if (mode === 'Antracite') return { bg: '#45494E', ink: '#F3F1EC', blend: 'luminosity', filter: 'grayscale(1) contrast(1.15)', op: on ? .8 : .45 };
+    return { bg: c.bg, ink: c.ink, blend: 'luminosity', filter: 'grayscale(1) contrast(1.15)', op: on ? .8 : .42 };
+  }
+
+  nat(on) { return { bg: '#2E3034', ink: '#FFFFFF', blend: 'normal', filter: on ? 'saturate(1) brightness(.9)' : 'saturate(.92) brightness(.82)', op: 1 }; }
+
+  renderVals() {
+    const { page, menu, active, hov, row, acc, pacc, ev, tr } = this.state;
+    const mode = this.props.photoFilter ?? 'Colore';
+    const POP = { 'Blu Klein': '#002FA7', 'Petrol': '#006C76' };
+    const popName = this.state.pop || this.props.heroColor || 'Blu Klein', pop = POP[popName] || '#002FA7';
+    const C = {
+      antr: { bg: '#45494E', ink: '#D5D9DE' }, oro: { bg: '#C9B680', ink: '#3D3215' }, salvia: { bg: '#6F8C5A', ink: '#E6F0D3' },
+      terra: { bg: '#D46A3A', ink: '#4A1405' }, prugna: { bg: '#7B3D5F', ink: '#F6C3D8' }, lavanda: { bg: '#B6A5D4', ink: '#45275E' }, lime: { bg: '#B9C43B', ink: '#2C3A0D' }
+    };
+    // grid hover growth
+    const cols = [19, 27, 5.5, 27, 19], rows = [4.1, 1, 4.1];
+    const M = { a: [[0], [0, 1]], b: [[1, 2], [0]], c: [[1], [1, 2]], d: [[3], [0, 1]], e: [[2, 3], [2]], f: [[4], [0, 1, 2]], g: [[0], [2]], l: [[2], [1]] };
+    if (hov && M[hov]) { M[hov][0].forEach(i => cols[i] *= 1.55); if (M[hov][1].length < 3) M[hov][1].forEach(i => rows[i] *= 1.45); }
+    const T = [
+      ['La Fondazione', 'assets/img/villa-meriggio-01.jpg', 'a', 'fondazione', '30% 60%', C.antr],
+      ['Programmazione culturale', 'assets/img/villa-meriggio-09.jpg', 'b', null, '50% 60%', C.oro],
+      ['Esperienze', 'assets/img/VMG-7278.jpg', 'c', null, '50% 50%', C.salvia],
+      ['Progetti & Collaborazioni', 'assets/img/VMG-7841.jpg', 'd', null, '70% 50%', C.terra],
+      ['Community & Sostegno', 'assets/img/villa-meriggio-05.jpg', 'e', null, '50% 40%', C.prugna],
+      ['Ospitalità', 'assets/img/VMG-7172.jpg', 'f', null, '50% 50%', C.lavanda],
+      ['Contattaci', 'assets/img/VMG-7236.jpg', 'g', null, '50% 50%', C.lime]
+    ];
+    const tiles = T.map(([label, img, area, target, pos, c]) => {
+      const on = hov === area, L = this.look(mode, area === 'c' ? { bg: pop, ink: '#FFFFFF' } : c, on);
+      return {
+        label, img, area, pos, ...L, scale: on ? 1.08 : 1, arrowOp: on ? 1 : 0, arrowX: on ? '0px' : '-24px',
+        current: target && target === page ? '3px solid ' + L.ink : 'none',
+        enter: () => this.state.hov !== area && this.setState({ hov: area }),
+        onClick: e => this.expand(e.currentTarget, { ...L, label, target })
+      };
+    });
+    const pathCols = [C.terra, C.salvia, C.lavanda];
+    const paths = [
+      { title: 'Arte', img: 'assets/img/villa-meriggio-03.jpg', desc: 'Le opere del parco e della Villa, da Infinito di Jaume Plensa al Largo della Metafisica.' },
+      { title: 'Natura', img: 'assets/img/VMG-7298.jpg', desc: 'Il giardino, il laghetto e le fioriture di stagione.' },
+      { title: 'Persone', img: 'assets/img/villa-meriggio-04.jpg', desc: 'Incontri, ospiti e le voci della comunità del Meriggio.' }
+    ].map((p, i) => {
+      const on = pacc === i, L = this.nat(on);
+      return { ...p, ...L, gradOp: 1, flex: pacc === null ? 1 : on ? 2.3 : .8, scale: on ? 1.06 : 1, descOp: on || pacc === null ? 1 : 0, descY: on || pacc === null ? '0px' : '20px', enter: () => this.setState({ pacc: i }) };
+    });
+    const events = [
+      { day: '22', month: 'Nov 2026', series: 'Philosophica', title: 'Titolo dell’incontro', place: 'Terrazza della Villa' },
+      { day: '29', month: 'Nov 2026', series: 'Salotti del Meriggio', title: 'Titolo del salotto', place: 'Sala della Villa' },
+      { day: '06', month: 'Dic 2026', series: 'Meriggio Arte', title: 'Visita guidata al parco delle sculture', place: 'Parco' },
+      { day: '13', month: 'Dic 2026', series: 'Atmosphere(s)', title: 'Titolo della serata', place: 'Serra' }
+    ].map((e, i) => ({ ...e, delay: i * 90, fill: ev === i ? 1 : 0, ink: '#45494E', tag: '#45494E', arrowX: ev === i ? '-8px' : '0px', enter: () => this.setState({ ev: i }) }));
+    const rowCols = [C.oro, { bg: '#B9CBA6' }, { bg: '#E9AE8C' }, C.lavanda, { bg: '#D6DB8A' }];
+    const principles = [1, 2, 3, 4, 5].map((i, k) => ({
+      n: '0' + i, title: 'Principio ' + i, text: 'Testo breve dal Manifesto (slide 20), una o due righe.', delay: k * 80,
+      bg: rowCols[k].bg, fill: row === k ? 1 : 0, ink: '#45494E', num: '#45494E',
+      enter: () => this.setState({ row: k })
+    }));
+    const oCols = [C.salvia, C.terra, C.antr, C.lavanda];
+    const orientations = [
+      { n: '01', title: 'Orientamento 1', img: 'assets/img/VMG-7279.jpg' },
+      { n: '02', title: 'Orientamento 2', img: 'assets/img/VMG-7307.jpg' },
+      { n: '03', title: 'Orientamento 3', img: 'assets/img/villa-meriggio-06.jpg' },
+      { n: '04', title: 'Orientamento 4', img: 'assets/img/VMG-7211.jpg' }
+    ].map((o, i) => {
+      const on = acc === i, L = this.nat(on);
+      return { ...o, ...L, gradOp: 1, flex: acc === null ? 1 : on ? 2.6 : .75, scale: on ? 1.06 : 1, descOp: on ? 1 : 0, descY: on ? '0px' : '16px', enter: () => this.setState({ acc: i }) };
+    });
+    const anchors = [['manifesto', 'Manifesto'], ['chi-siamo', 'Chi siamo'], ['la-villa', 'La Villa'], ['filosofia', 'Filosofia del Meriggio']]
+      .map(([id, label]) => ({ label, color: id === active ? '#2E3034' : '#8A8C8F', weight: id === active ? 600 : 500, dot: id === active ? '#C9B680' : 'rgba(69,73,78,.25)', dotScale: id === active ? 1 : .45, onClick: () => this.scrollToId(id) }));
+    const words = 'Alla Fondazione Meriggio arte, natura e persone condividono la stessa ora.'.split(' ');
+    const ph = tr ? tr.phase : 0;
+    return {
+      isHome: page === 'home', isFond: page === 'fondazione', menuOpen: menu,
+      heroWords: words.map((w, i) => ({ text: w, delay: (0.35 + i * 0.07).toFixed(2) + 's', color: pop })),
+      gridCols: cols.map(v => v.toFixed(2) + 'fr').join(' '), gridRows: rows.map(v => v.toFixed(2) + 'fr').join(' '),
+      logoRot: hov === 'l' ? '90deg' : '0deg',
+      homeTabBg: page === 'home' ? '#45494E' : 'transparent', homeTabFg: page === 'home' ? '#F3F1EC' : '#45494E',
+      fondTabBg: page === 'fondazione' ? '#45494E' : 'transparent', fondTabFg: page === 'fondazione' ? '#F3F1EC' : '#45494E',
+      popHex: pop,
+      expCards: [
+        { n: '01 · Il primo arrivo', title: 'Scoprire la Villa', desc: 'Il parco delle sculture, la casa-museo e i percorsi tra arte e natura.', img: 'assets/img/VMG-7841.jpg', delay: 0, go: e => { e.preventDefault(); this.scrollToId('esp-arrivo'); } },
+        { n: '02 · Gli eventi', title: 'Tornare per un evento', desc: 'Incontri, salotti, concerti e serate in giardino.', img: 'assets/img/villa-meriggio-09.jpg', delay: 150, go: e => { e.preventDefault(); this.scrollToId('esp-eventi'); } }
+      ],
+      expLines: [{ pre: 'Arrivare, scoprire, tornare.', end: '' }, { pre: 'Al Meriggio tutto è', end: '1' }].map(x => ({ ...x, pop, pen: popName === 'Petrol' ? 'oklch(0.82 0.1 200)' : 'oklch(0.78 0.13 265)' })),
+      popOpts: Object.keys(POP).map(k => ({ label: k, hex: POP[k], bg: k === popName ? POP[k] : 'transparent', fg: k === popName ? '#FFFFFF' : '#45494E', pick: () => this.setState({ pop: k }) })),
+      stmtWords: 'Una casa-museo con un parco di sculture, dove arte, natura e persone condividono la stessa ora. Testo da definire con la Fondazione.'.split(' '),
+      footerPadRight: page === 'fondazione' ? '200px' : '0',
+      goHome: () => this.go('home'), goFond: () => this.go('fondazione'),
+      openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
+      scrollToMenu: () => { const s = document.getElementById('home-stage'); if (s) window.scrollTo({ top: s.offsetTop + s.offsetHeight - window.innerHeight, behavior: 'smooth' }); }, toManifesto: () => this.scrollToId('intro-fond'),
+      unhover: () => this.setState({ hov: null }), hoverLogo: () => this.setState({ hov: 'l' }),
+      unPacc: () => this.setState({ pacc: null }), unEv: () => this.setState({ ev: null }),
+      unRow: () => this.setState({ row: null }), unAcc: () => this.setState({ acc: null }),
+      tiles, paths, events, principles, orientations, anchors,
+      people: [{ name: 'Alessandra Pacilli', role: 'Fondatrice', bg: '#45494E', ink: '#F3F1EC', delay: 0 }, { name: 'Denis Faccioli', role: 'Fondatore', bg: '#2E3034', ink: '#F3F1EC', delay: 150 }],
+      commitments: [1, 2, 3, 4, 5].map((i, k) => ({ n: '0' + i, text: 'Impegno ' + i + ', titolo breve', delay: k * 90 })),
+      trOn: !!tr, trBg: tr ? tr.bg : '#45494E', trInk: tr ? tr.ink : '#fff', trLabel: tr ? tr.label : '',
+      trLeft: ph >= 1 ? '0px' : (tr ? tr.x : 0) + 'px', trTop: ph >= 1 ? '0px' : (tr ? tr.y : 0) + 'px',
+      trW: ph >= 1 ? '100vw' : (tr ? tr.w : 0) + 'px', trH: ph >= 1 ? '100vh' : (tr ? tr.h : 0) + 'px',
+      trOp: ph === 2 ? 0 : 1, trFont: ph >= 1 ? 'clamp(52px,8.6vw,190px)' : 'clamp(18px,2.2vw,46px)',
+      trPad: ph >= 1 ? 'clamp(28px,3.5vw,56px) clamp(28px,3.5vw,56px) 0 calc(76px + clamp(28px,3.5vw,56px))' : 'clamp(16px,1.6vw,30px)'
+    };
+  }
+}
+</script>
+
+
+<div id="__claude_design_branding"><style>#__claude_design_branding{position:fixed;right:16px;bottom:16px;z-index:2147483646;display:flex;align-items:center;gap:7px;height:30px;padding:0 5px 0 10px;border-radius:999px;font-family:"Anthropic Sans",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:12.5px;font-weight:400;line-height:1;letter-spacing:normal;text-transform:none;color:#141413;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 0 0 .5px rgba(31,30,29,.14),0 2px 10px rgba(0,0,0,.09)}
+#__claude_design_branding *{box-sizing:border-box;margin:0}
+#__claude_design_branding a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+#__claude_design_branding a:hover span{text-decoration:underline}
+#__claude_design_branding svg{flex:none}
+#__claude_design_branding a svg{color:#D97757}
+#__claude_design_branding button{width:20px;height:20px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:currentColor;opacity:.55;border:0;background:none;cursor:pointer;flex:none;font:inherit;transition:opacity .14s}
+#__claude_design_branding button:hover{opacity:1;background:rgba(127,127,127,.22)}
+@media print{#__claude_design_branding{display:none}}</style><a href="https://claude.com/product/design" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 20 21" fill="none" aria-hidden="true"><path fill="currentColor" d="M9.99902 0C15.5258 0.000170936 19.999 4.50643 19.999 10.0547C19.999 11.7656 19.5863 12.9976 18.7861 13.8203C17.9924 14.6362 16.9465 14.9138 15.9854 15.0078C15.05 15.0993 14.0097 15.0262 13.2549 15.0186C12.8524 15.0145 12.5177 15.0267 12.2441 15.0703C11.9682 15.1144 11.8143 15.1813 11.7305 15.2432C11.4745 15.4322 11.3353 15.7121 11.2656 16.1602C11.2303 16.3875 11.2168 16.6362 11.209 16.9131C11.2017 17.1715 11.1986 17.4893 11.1807 17.7705C11.1469 18.2975 11.0495 19.0865 10.4199 19.5908C9.7846 20.0996 8.88652 20.1057 7.85449 19.877C7.36399 19.7682 6.88652 19.6232 6.42578 19.4453C2.66989 17.9949 0.000187748 14.3414 0 10.0547C0 4.50643 4.47223 0.000171048 9.99902 0ZM9.99902 1.60547C5.36781 1.60564 1.60547 5.38391 1.60547 10.0547C1.60566 13.6582 3.84823 16.7296 7.00391 17.9482C7.39027 18.0974 7.79085 18.2184 8.20215 18.3096C9.1375 18.5169 9.384 18.3633 9.41602 18.3379C9.4524 18.3087 9.54558 18.1915 9.5791 17.668C9.5947 17.4239 9.59473 17.1786 9.60352 16.8672C9.61179 16.5742 9.62831 16.2435 9.67969 15.9131C9.78359 15.2455 10.0474 14.4906 10.7764 13.9521C11.1479 13.6778 11.5842 13.5493 11.9912 13.4844C12.4007 13.4191 12.8434 13.4088 13.2705 13.4131C14.1753 13.4222 15.0071 13.4905 15.8291 13.4102C16.6257 13.3322 17.2249 13.1235 17.6357 12.7012C18.0401 12.2855 18.3935 11.5261 18.3936 10.0547C18.3936 5.38391 14.6302 1.60564 9.99902 1.60547ZM5.11621 9.86719C5.86386 9.91468 6.45486 10.5348 6.45508 11.2939C6.45506 12.0838 5.81519 12.7245 5.02539 12.7246C4.28481 12.7246 3.67573 12.1617 3.60254 11.4404L3.59473 11.2939L3.60156 11.1533C3.66942 10.4596 4.23282 9.91186 4.93359 9.86719H5.11621ZM14.9814 7.19141C15.729 7.23889 16.3199 7.85919 16.3203 8.61816C16.3203 9.40801 15.6804 10.0487 14.8906 10.0488C14.1501 10.0487 13.5409 9.48586 13.4678 8.76465L13.46 8.61816L13.4668 8.47754C13.5348 7.78403 14.0983 7.23618 14.7988 7.19141H14.9814ZM6.4541 4.93457C7.20161 4.9822 7.79275 5.60231 7.79297 6.36133C7.79288 7.151 7.15291 7.7917 6.36328 7.79199C5.62274 7.79199 5.01369 7.22903 4.94043 6.50781L4.93262 6.36133L4.93945 6.2207C5.00731 5.52698 5.5707 4.97922 6.27148 4.93457H6.4541ZM11.3867 3.59668C12.1343 3.64419 12.7253 4.26436 12.7256 5.02344C12.7256 5.81326 12.0857 6.45393 11.2959 6.4541C10.5553 6.4541 9.94622 5.89123 9.87305 5.16992L9.86523 5.02344L9.87207 4.88281C9.93996 4.18912 10.5033 3.64133 11.2041 3.59668H11.3867Z"></path></svg><span>Made with Claude Design</span></a><button type="button" aria-label="Dismiss" onclick="this.parentElement.remove()"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></button></div></body></html>
