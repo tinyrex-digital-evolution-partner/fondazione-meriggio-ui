@@ -193,7 +193,7 @@ a:hover{color:#9C8752;}
       <div style="display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:12px;">
         <sc-for list="{{ expCards }}" as="c" hint-placeholder-count="2">
           <a href="#" sc-camel-on-click="{{ c.go }}" data-reveal="clip" data-delay="{{ c.delay }}" style="position:relative;display:block;overflow:hidden;height:clamp(380px,56vh,620px);background:#2E3034;color:#FFFFFF;" style-hover="color:#FFFFFF">
-            <img src="{{ c.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95) brightness(.88);transition:transform 1.2s cubic-bezier(.2,.8,.2,1);">
+            <img src="{{ c.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ c.pos }};filter:saturate(.95) brightness(.88);transition:transform 1.2s cubic-bezier(.2,.8,.2,1);">
             <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,24,.4) 0%,rgba(20,22,24,0) 40%,rgba(20,22,24,.6) 100%);"></div>
             <div style="position:absolute;inset:0;padding:clamp(20px,2vw,32px);display:flex;flex-direction:column;justify-content:space-between;">
               <div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">{{ c.n }}</div>
@@ -327,7 +327,7 @@ a:hover{color:#9C8752;}
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">
         <a href="#" sc-camel-on-click="{{ goCm }}" data-reveal="up" data-delay="0" style="display:flex;flex-direction:column;background:#B6F379;color:#04141E;" style-hover="color:#04141E">
-          <div style="position:relative;height:clamp(220px,24vw,340px);overflow:hidden;background:#B6F379;"><img src="assets/img/home/6-amici-del-meriggio.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;filter:grayscale(1) contrast(1.15);opacity:.55;"></div>
+          <div style="position:relative;height:clamp(220px,24vw,340px);overflow:hidden;background:#B6F379;"><img src="assets/img/home/6-amici-del-meriggio.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;mix-blend-mode:luminosity;filter:grayscale(1) contrast(1.15);opacity:.55;"></div>
           <div style="flex:1;padding:clamp(20px,2vw,32px);display:flex;flex-direction:column;gap:14px;">
             <span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">Community &amp; Sostegno</span>
             <span style="font-size:clamp(28px,2.6vw,46px);line-height:.95;font-weight:600;font-stretch:118%;letter-spacing:-.03em;">Amici del Meriggio</span>
@@ -345,7 +345,7 @@ a:hover{color:#9C8752;}
           </div>
         </a>
         <a href="#" sc-camel-on-click="{{ goOs }}" data-reveal="up" data-delay="240" style="display:flex;flex-direction:column;background:#04141E;color:#64DBE8;" style-hover="color:#64DBE8">
-          <div style="position:relative;height:clamp(220px,24vw,340px);overflow:hidden;background:#04141E;"><img src="assets/img/home/8-villa-meriggio-sale.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;filter:grayscale(1) contrast(1.15);opacity:.75;"></div>
+          <div style="position:relative;height:clamp(220px,24vw,340px);overflow:hidden;background:#04141E;"><img src="assets/img/home/8-villa-meriggio-sale.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 75%;mix-blend-mode:luminosity;filter:grayscale(1) contrast(1.15);opacity:.75;"></div>
           <div style="flex:1;padding:clamp(20px,2vw,32px);display:flex;flex-direction:column;gap:14px;">
             <span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">Ospitalità</span>
             <span style="font-size:clamp(28px,2.6vw,46px);line-height:.95;font-weight:600;font-stretch:118%;letter-spacing:-.03em;">Le sale della Villa</span>
@@ -479,7 +479,7 @@ a:hover{color:#9C8752;}
         <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:clamp(48px,6vw,88px);">
           <sc-for list="{{ people }}" as="b" hint-placeholder-count="2">
             <div data-reveal="clip" data-cover="#C9B680" data-delay="{{ b.delay }}" style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);background:{{ b.bg }};color:{{ b.ink }};min-height:380px;">
-              <div style="position:relative;overflow:hidden;"><img src="{{ b.img }}" alt="{{ b.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;"></div>
+              <div style="position:relative;overflow:hidden;"><img src="{{ b.img }}" alt="{{ b.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block;"></div>
               <div style="padding:28px;display:flex;flex-direction:column;gap:10px;">
                 <span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">{{ b.role }}</span>
                 <span style="font-size:clamp(28px,2.6vw,46px);line-height:.95;font-weight:600;font-stretch:115%;letter-spacing:-.02em;">{{ b.name }}</span>
@@ -541,7 +541,7 @@ a:hover{color:#9C8752;}
         </div>
         <div style="display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px;min-height:clamp(440px,60vh,640px);">
           <div style="position:relative;overflow:hidden;background:{{ ambBg }};">
-            <img src="{{ ambImg }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95) brightness(.9);"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,24,0) 45%,rgba(20,22,24,.6) 100%);"></div>
+            <img src="{{ ambImg }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ ambPos }};filter:saturate(.95) brightness(.9);"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,24,0) 45%,rgba(20,22,24,.6) 100%);"></div>
             <div style="position:absolute;left:0;bottom:0;padding:clamp(20px,2vw,32px);color:#FFFFFF;font-size:clamp(40px,5vw,96px);line-height:.9;font-weight:600;font-stretch:118%;letter-spacing:-.03em;">{{ ambTitle }}</div>
           </div>
           <div style="background:#E9E6DF;padding:clamp(24px,2.6vw,44px);display:flex;flex-direction:column;gap:22px;">
@@ -649,7 +649,7 @@ a:hover{color:#9C8752;}
             <div style="flex:1;padding:22px;display:flex;flex-direction:column;gap:10px;"><span style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">Arte · in viaggio nel mondo</span><span style="font-size:clamp(22px,1.9vw,32px);line-height:1;font-weight:600;font-stretch:115%;letter-spacing:-.02em;">La Cappella Sistina rivisitata</span><span style="font-size:14px;line-height:1.45;">Jorge R. Pombo reinterpreta in scala 1:1 il ciclo di Michelangelo: il Giudizio Universale, 13 tele per 15 × 12 metri.</span><span style="margin-top:auto;font-size:22px;">→</span></div>
           </a>
           <a href="#" data-reveal="up" data-delay="100" style="display:flex;flex-direction:column;background:#64DBE8;color:#04141E;min-height:460px;" style-hover="color:#04141E">
-            <div style="position:relative;height:200px;overflow:hidden;background:#64DBE8;"><img src="assets/img/fondazione/10-michelangelo-pistoletto-terzo-paradiso.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95);"></div>
+            <div style="position:relative;height:200px;overflow:hidden;background:#64DBE8;"><img src="assets/img/fondazione/10-michelangelo-pistoletto-terzo-paradiso.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 85%;filter:saturate(.95);"></div>
             <div style="flex:1;padding:22px;display:flex;flex-direction:column;gap:10px;"><span style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">Arte e paesaggio · 2025</span><span style="font-size:clamp(22px,1.9vw,32px);line-height:1;font-weight:600;font-stretch:115%;letter-spacing:-.02em;">Il Terzo Paradiso</span><span style="font-size:14px;line-height:1.45;">L’installazione permanente di Michelangelo Pistoletto a Colfosco, per la Biennale SMACH.</span><span style="margin-top:auto;font-size:22px;">→</span></div>
           </a>
           <a href="#" data-reveal="up" data-delay="200" style="display:flex;flex-direction:column;background:#64DBE8;color:#04141E;min-height:460px;" style-hover="color:#04141E">
@@ -1229,7 +1229,7 @@ a:hover{color:#9C8752;}
       </div>
       <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(120px,11vw,200px);gap:12px;margin-bottom:clamp(40px,5vw,72px);">
         <div data-reveal="clip" data-cover="#2E3034" style="grid-column:1 / span 5;grid-row:span 3;overflow:hidden;background:#45494E;"><img src="assets/img/progetti/6-progetti-meriggio-arte-01.jpg" alt="Scultura della collezione nel parco" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-        <div data-reveal="clip" data-cover="#2E3034" data-delay="120" style="grid-column:6 / span 4;grid-row:span 2;overflow:hidden;background:#45494E;"><img src="assets/img/progetti/7-progetti-meriggio-arte-01.jpg" alt="Opere della collezione" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div data-reveal="clip" data-cover="#2E3034" data-delay="120" style="grid-column:6 / span 4;grid-row:span 2;overflow:hidden;background:#45494E;"><img src="assets/img/progetti/7-progetti-meriggio-arte-01.jpg" alt="Opere della collezione" style="width:100%;height:100%;object-fit:cover;object-position:50% 10%;display:block;"></div>
         <div data-reveal="clip" data-cover="#2E3034" data-delay="200" style="grid-column:10 / -1;grid-row:span 3;overflow:hidden;background:#45494E;"><img src="assets/img/progetti/8-progetti-meriggio-arte-01.jpg" alt="Opera nella Villa" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
         <div data-reveal="up" data-delay="260" style="grid-column:6 / span 4;grid-row:span 1;background:#C9B680;color:#2E3034;padding:18px;display:flex;align-items:flex-end;font-size:clamp(16px,1.3vw,21px);font-weight:600;font-stretch:110%;line-height:1.2;">Visite guidate alla collezione, tra le sale e il parco.</div>
       </div>
@@ -1436,11 +1436,12 @@ a:hover{color:#9C8752;}
         </div>
 
         <div style="display:flex;flex-direction:column;gap:18px;min-width:0;opacity:{{ cmOp }};transform:translateY({{ cmY }});transition:opacity .25s ease, transform .35s cubic-bezier(.2,.8,.2,1);">
-          <a href="{{ cmUrl }}" target="_blank" rel="noopener" class="cm-stage cm-ph" data-reveal="clip" style="position:relative;display:block;aspect-ratio:16 / 9;background:{{ cmBg }};color:{{ cmInk }};overflow:hidden;">
+          <a href="{{ cmUrl }}" target="_blank" rel="noopener" class="cm-stage {{ cmPhCls }}" data-reveal="clip" style="position:relative;display:block;aspect-ratio:16 / 9;background:{{ cmBg }};color:{{ cmInk }};overflow:hidden;">
+            <sc-if value="{{ cmHasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ cmImg }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;"><span style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,35,57,.85) 0%,rgba(9,35,57,.35) 55%,rgba(9,35,57,.1) 100%);"></span></sc-if>
             <span style="position:absolute;left:clamp(18px,2vw,32px);top:clamp(16px,1.8vw,28px);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">{{ cmCat }}</span>
             <span style="position:absolute;left:clamp(18px,2vw,32px);bottom:clamp(14px,1.6vw,24px);right:40%;font-size:clamp(40px,6.4vw,124px);line-height:.85;font-weight:600;font-stretch:120%;letter-spacing:-.05em;">{{ cmName }}</span>
-            <span class="cm-play" style="position:absolute;left:72%;top:50%;width:clamp(72px,7vw,120px);height:clamp(72px,7vw,120px);transform:translate(-50%,-50%);border-radius:50%;background:#F3F1EC;color:#2E3034;display:flex;align-items:center;justify-content:center;font-size:clamp(24px,2.4vw,40px);padding-left:.2em;box-sizing:border-box;">▶</span>
-            <span style="position:absolute;right:clamp(18px,2vw,32px);bottom:clamp(14px,1.6vw,24px);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;">Fotogramma · da inserire</span>
+            <span class="cm-play" style="position:absolute;left:{{ cmPlayX }};top:50%;width:clamp(72px,7vw,120px);height:clamp(72px,7vw,120px);transform:translate(-50%,-50%);border-radius:50%;background:#F3F1EC;color:#2E3034;display:flex;align-items:center;justify-content:center;font-size:clamp(24px,2.4vw,40px);padding-left:.2em;box-sizing:border-box;">▶</span>
+            <span style="position:absolute;right:clamp(18px,2vw,32px);bottom:clamp(14px,1.6vw,24px);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;"><sc-if value="{{ cmNoImg }}" hint-placeholder-val="{{ false }}">Fotogramma · da inserire</sc-if></span>
           </a>
           <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:end;">
             <div style="display:flex;flex-direction:column;gap:8px;min-width:0;">
@@ -1512,9 +1513,9 @@ a:hover{color:#9C8752;}
       <div class="cm-proj">
         <sc-for list="{{ cmProj }}" as="p" hint-placeholder-count="3">
           <button sc-camel-on-click="{{ p.open }}" class="cm-card" style="all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;background:#E9E6DF;min-width:0;">
-            <span class="cm-ph" style="display:block;height:clamp(180px,16vw,260px);background:{{ p.bg }};color:{{ p.ink }};">
-              <span style="position:absolute;left:16px;top:14px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;">{{ p.cat }}</span>
-              <span style="position:absolute;left:16px;bottom:14px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;">Foto · da inserire</span>
+            <span style="position:relative;overflow:hidden;display:block;height:clamp(180px,16vw,260px);background:{{ p.bg }};color:{{ p.ink }};">
+              <span style="position:absolute;left:12px;top:12px;z-index:1;padding:5px 8px;background:{{ p.bg }};font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;">{{ p.cat }}</span>
+              <img src="{{ p.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ p.pos }};display:block;">
             </span>
             <span style="display:flex;flex-direction:column;gap:10px;padding:20px;flex:1;">
               <span style="font-size:clamp(20px,1.7vw,28px);line-height:1.05;font-weight:600;font-stretch:112%;letter-spacing:-.02em;text-wrap:balance;">{{ p.title }}</span>
@@ -2395,8 +2396,8 @@ class Component extends DCLogic {
     }));
     const oCols = [C.lime, C.arancio, C.notte, C.turchese];
     const orientations = [
-      { n: '01', title: 'Natura', img: 'assets/img/fondazione/12-meriggio-orientamenti-natura.jpg', desc: 'La Villa e la Natura dialogano di continuo. Chi ne varca la soglia ode il richiamo della sua varia e disarmante Bellezza: da essa, dalla physis, tutto si genera, tutto diviene, tutto torna.' },
-      { n: '02', title: 'Visione esterna', img: 'assets/img/fondazione/13-meriggio-orientamenti-visione-esterna.jpg', desc: 'Lasciarsi incantare per uscire da sé stessi, oltre i limiti delle proprie abitudini, e ritrovarsi nell’altro: come l’amore descritto da Shelley, «un identificarci con il bello» che non siamo noi.' },
+      { n: '01', title: 'Natura', img: 'assets/img/fondazione/13-meriggio-orientamenti-visione-esterna.jpg', desc: 'La Villa e la Natura dialogano di continuo. Chi ne varca la soglia ode il richiamo della sua varia e disarmante Bellezza: da essa, dalla physis, tutto si genera, tutto diviene, tutto torna.' },
+      { n: '02', title: 'Visione esterna', img: 'assets/img/fondazione/12-meriggio-orientamenti-natura.jpg', desc: 'Lasciarsi incantare per uscire da sé stessi, oltre i limiti delle proprie abitudini, e ritrovarsi nell’altro: come l’amore descritto da Shelley, «un identificarci con il bello» che non siamo noi.' },
       { n: '03', title: 'Visione interna', img: 'assets/img/fondazione/14-meriggio-orientamenti-visione-interna.jpg', desc: 'Osservando la Natura nella sua meraviglia ci si guarda con occhi nuovi, come dall’esterno, per poi tornare in sé arricchiti, migliorati, ispirati.' },
       { n: '04', title: 'Ispirazione', img: 'assets/img/fondazione/15-meriggio-orientamenti-ispirazione.jpg', desc: 'Come i bambini che, scriveva Baudelaire, assorbono forma e colore in una perenne ebbrezza: Villa Meriggio vuole essere soglia e anticamera dell’ispirazione.' }
     ].map((o, i) => {
@@ -2409,7 +2410,7 @@ class Component extends DCLogic {
     const AMB = [
       { label: 'Arte', kicker: 'Meriggio Arte', bg: '#FF6D04', ink: '#04141E', img: 'assets/img/fondazione/5-fondazione-meriggio-interessi-arte.jpg', link: 'Scopri Meriggio Arte', text: 'Per promuovere l’eccellenza artistica collaboriamo con curatori, gallerie, artisti emergenti e affermati. La Villa custodisce una collezione permanente di arte moderna e contemporanea, aperta in occasioni speciali con visite guidate.', list: ['Collezione permanente: Kiefer, Plensa, Mitoraj, Valdés, Pombo e altri', 'La Cappella Sistina rivisitata da Jorge R. Pombo', 'Il Terzo Paradiso di Michelangelo Pistoletto a Colfosco, 2025', 'Visite guidate alla collezione, tra le sale e il parco'] },
       { label: 'Territorio', kicker: 'Meriggio nel Territorio', bg: '#B6F379', ink: '#04141E', img: 'assets/img/fondazione/6-fondazione-meriggio-interessi-territorio.jpg', link: 'Scopri i progetti sul territorio', text: 'Sosteniamo la tutela del patrimonio storico e del paesaggio insieme alle associazioni e alle amministrazioni locali, per una bellezza condivisa, accessibile e duratura.', list: ['Rifacimento della facciata del Teatro Smeraldo di Valeggio sul Mincio, 2023', 'Ponte Visconteo di Borghetto: giornata di studio “Visconti e Senso”, 2024', 'Ciclovia del Garda: convegno interregionale, 2022', 'Save The Bridge, Percorsi di Valeggio, Aria di cultura'] },
-      { label: 'Libri', kicker: 'Meriggio Books', bg: '#64DBE8', ink: '#04141E', img: 'assets/img/fondazione/7-fondazione-meriggio-interessi-libri.jpg', link: 'Scopri Meriggio Books', text: 'La collana Arkadia di Alessandra Pacilli: tre volumi di racconti nati anche dall’ispirazione dei luoghi della Villa, tra tramonti, pause e ascolto. E poi presentazioni, Library Party ed esperienze letterarie.', list: ['Racconti dell’Alba · Racconti del Meriggio · Racconti del Crepuscolo', 'In tour dal Salone del Libro di Torino al Festivaletteratura di Mantova', 'Presentazioni con Gino Cecchettin, Federico Faggin, Vincenzo Trione, Francesco Carofiglio', 'Library Party alla Villa, ogni estate'] },
+      { label: 'Libri', kicker: 'Meriggio Books', bg: '#64DBE8', ink: '#04141E', img: 'assets/img/fondazione/7-fondazione-meriggio-interessi-libri.jpg', pos: '50% 100%', link: 'Scopri Meriggio Books', text: 'La collana Arkadia di Alessandra Pacilli: tre volumi di racconti nati anche dall’ispirazione dei luoghi della Villa, tra tramonti, pause e ascolto. E poi presentazioni, Library Party ed esperienze letterarie.', list: ['Racconti dell’Alba · Racconti del Meriggio · Racconti del Crepuscolo', 'In tour dal Salone del Libro di Torino al Festivaletteratura di Mantova', 'Presentazioni con Gino Cecchettin, Federico Faggin, Vincenzo Trione, Francesco Carofiglio', 'Library Party alla Villa, ogni estate'] },
       { label: 'Cinema', kicker: 'Meriggio nel Cinema', bg: '#092339', ink: '#8BFDC3', img: 'assets/img/fondazione/8-fondazione-meriggio-interessi-cinema.jpg', link: 'Scopri Meriggio nel Cinema', text: 'Il cinema come veicolo di valori, cultura e crescita personale. Sosteniamo produzioni cinematografiche e documentari che diffondono conoscenza e ricerca.', list: ['Federico Faggin, L’uomo che vide il futuro (2025) · Zetagroup, RAI Documentari, RSI', 'Co-produzioni con K+: Acqua e Anice, Zucchero «Sugar» Fornaciari, L’invenzione di noi due, Docufilm Manara', 'Prima italiana di Chang’an Boulevard di Ai Weiwei, 2025'] }
     ];
     const ambI = this.state.amb || 0, ambC = AMB[ambI];
@@ -2479,7 +2480,7 @@ class Component extends DCLogic {
     const prOpen = id => () => this.setState({ prDet: id });
     const prD = PRJ.find(p => p.id === this.state.prDet);
     const VID = [
-      { id: 'uk10tbCJ1B4', name: 'Massimo Cacciari', cat: 'Filosofia · Pólemos', title: 'Villa Meriggio dialoga con Massimo Cacciari', note: 'Ospite della rassegna Pólemos, in collaborazione con l’Università di Verona.', bg: '#092339', ink: '#8BFDC3' },
+      { id: 'uk10tbCJ1B4', name: 'Massimo Cacciari', cat: 'Filosofia · Pólemos', title: 'Villa Meriggio dialoga con Massimo Cacciari', img: 'assets/img/home/5-fondazione-meriggio-percorso-persone.jpg', note: 'Ospite della rassegna Pólemos, in collaborazione con l’Università di Verona.', bg: '#092339', ink: '#8BFDC3' },
       { id: 'K2erJkhCfKE', name: 'Vincenzo Trione', cat: 'Arte · Conferenze', title: 'Un viaggio nella poetica di Anselm Kiefer', note: 'Arte, memoria e paesaggio, raccontati nella Villa.', bg: '#FF6D04', ink: '#04141E' },
       { id: '2MgjNuJcNCQ', name: 'Nadia Pasquali', cat: 'Racconti', title: 'Nadia Pasquali si racconta a Villa Meriggio', note: 'Ristoratrice, racconta la sua filosofia.', bg: '#B6F379', ink: '#04141E' },
       { id: 'm9GDNQPYsM0', name: 'Giancarlo Lacchin', cat: 'Salotti culturali', title: 'La Bellezza nell’arte', note: 'Dal salotto culturale «La Bellezza nell’Arte».', bg: '#64DBE8', ink: '#04141E' },
@@ -2579,11 +2580,11 @@ class Component extends DCLogic {
       osReset: () => this.setState({ osSent: false, osTipo: null }),
       cmAnchors: [['cm-amici', 'Gli Amici del Meriggio'], ['cm-sostegno', 'Sostieni la Fondazione'], ['cm-progetti', 'I progetti che sosteniamo'], ['cm-chiusura', 'Contatti']].map(([id, label]) => ({ label, color: id === active ? '#2E3034' : '#8A8C8F', weight: id === active ? 600 : 500, dot: id === active ? '#C9B680' : 'rgba(69,73,78,.25)', dotScale: id === active ? 1 : .45, onClick: () => this.scrollToId(id) })),
       cmVids: VID.map((v, i) => ({ ...v, ini: v.name.split(' ').map(w => w[0]).slice(0, 2).join(''), tabBg: i === cmI ? '#2E3034' : '#E9E6DF', tabInk: i === cmI ? '#F3F1EC' : '#45494E', tx: i === cmI ? '8px' : '0px', pick: () => { if (i === cmI) return; this.setState({ cmFade: true }); setTimeout(() => this.setState({ cmV: i, cmFade: false }), 220); } })),
-      cmName: cmC.name, cmTitle: cmC.title, cmCat: cmC.cat, cmNote: cmC.note, cmBg: cmC.bg, cmInk: cmC.ink, cmUrl: 'https://www.youtube.com/watch?v=' + cmC.id,
+      cmName: cmC.name, cmTitle: cmC.title, cmCat: cmC.cat, cmNote: cmC.note, cmBg: cmC.bg, cmInk: cmC.ink, cmImg: cmC.img || '', cmPhCls: cmC.img ? '' : 'cm-ph', cmPlayX: cmC.img ? '87%' : '72%', cmHasImg: !!cmC.img, cmNoImg: !cmC.img, cmUrl: 'https://www.youtube.com/watch?v=' + cmC.id,
       cmOp: this.state.cmFade ? 0 : 1, cmY: this.state.cmFade ? '14px' : '0px',
       cmSupOn: !!this.state.cmSup, cmSupToggle: () => this.setState({ cmSup: !this.state.cmSup }),
       cmSupLabel: this.state.cmSup ? 'Chiudi' : 'Scopri come sostenerci', cmSupArrow: this.state.cmSup ? '×' : '→',
-      cmProj: [['dono', 'La ricerca sulla progeria, accanto a Sammy Basso', 'Il sostegno alla rete del dono promossa da A.I.PRO.SA.B – Fondazione Basso per una terapia promettente.'], ['visconteo', 'Il Ponte Visconteo di Borghetto', 'Una giornata di studio e il sostegno a Save The Bridge per il recupero del ponte diga.'], ['terzo', 'Il Terzo Paradiso a Colfosco', 'L’installazione permanente di Michelangelo Pistoletto, sostenuta dalla Fondazione.']].map(([id, title, text]) => { const p = PRJ.find(x => x.id === id); return { title, text, cat: PRC[p.cat].label, bg: PRC[p.cat].bg, ink: PRC[p.cat].ink, open: () => { this.go('progetti'); this.setState({ prDet: id }); } }; }),
+      cmProj: (CMI => [['dono', 'La ricerca sulla progeria, accanto a Sammy Basso', 'Il sostegno alla rete del dono promossa da A.I.PRO.SA.B – Fondazione Basso per una terapia promettente.'], ['visconteo', 'Il Ponte Visconteo di Borghetto', 'Una giornata di studio e il sostegno a Save The Bridge per il recupero del ponte diga.'], ['terzo', 'Il Terzo Paradiso a Colfosco', 'L’installazione permanente di Michelangelo Pistoletto, sostenuta dalla Fondazione.']].map(([id, title, text]) => { const p = PRJ.find(x => x.id === id); return { title, text, img: CMI[id][0], pos: CMI[id][1], cat: PRC[p.cat].label, bg: PRC[p.cat].bg, ink: PRC[p.cat].ink, open: () => { this.go('progetti'); this.setState({ prDet: id }); } }; }))({ dono: ['assets/img/progetti/1-progetti-meriggio-sammy-basso.jpg', '50% 8%'], visconteo: ['assets/img/fondazione/6-fondazione-meriggio-interessi-territorio.jpg', '50% 50%'], terzo: ['assets/img/fondazione/10-michelangelo-pistoletto-terzo-paradiso.jpg', '50% 85%'] }),
       cmFormOn: !!this.state.cmForm, cmSent: !!this.state.cmSent, cmNotSent: !this.state.cmSent, cmErr: this.state.cmErr || '',
       cmOpenForm: () => this.setState({ cmForm: true, cmSent: false, cmErr: '' }), cmCloseForm: () => this.setState({ cmForm: false }),
       cmSend: () => { const v = id => { const el = document.getElementById(id); return el ? (el.type === 'checkbox' ? el.checked : el.value.trim()) : ''; }; if (!v('cm-f-nome') || !v('cm-f-email') || !v('cm-f-ambito') || !v('cm-f-desc')) return this.setState({ cmErr: 'Compila i campi obbligatori.' }); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('cm-f-email'))) return this.setState({ cmErr: 'Controlla l’indirizzo email.' }); if (!v('cm-f-privacy')) return this.setState({ cmErr: 'Serve il consenso privacy per inviare la proposta.' }); this.setState({ cmSent: true, cmErr: '' }); },
@@ -2608,13 +2609,13 @@ class Component extends DCLogic {
         ['Ricerca', 'Incentivare la ricerca scientifica di interesse sociale, esplorando nuove frontiere del sapere per il bene comune.', 'La Rete del dono per la ricerca sulla progeria, il docufilm su Federico Faggin.']
       ].map((x, k) => ({ n: '0' + (k + 1), title: x[0], text: x[1], how: x[2], span: k < 3 ? 2 : 3, delay: k * 90 })),
       ambTabs: AMB.map((a, i) => ({ n: '0' + (i + 1), label: a.label, bg: i === ambI ? a.bg : '#E9E6DF', ink: i === ambI ? a.ink : '#45494E', hbg: i === ambI ? a.bg : '#DCD8CF', rot: i === ambI ? '0deg' : '-90deg', pick: () => this.setState({ amb: i }) })),
-      ambTitle: ambC.label, ambKicker: ambC.kicker, ambText: ambC.text, ambImg: ambC.img, ambBg: ambC.bg, ambInk: ambC.ink, ambLink: ambC.link, ambList: ambC.list.map(t => ({ t })),
+      ambTitle: ambC.label, ambKicker: ambC.kicker, ambText: ambC.text, ambImg: ambC.img, ambPos: ambC.pos || '50% 50%', ambBg: ambC.bg, ambInk: ambC.ink, ambLink: ambC.link, ambList: ambC.list.map(t => ({ t })),
       amiciRoles: ['Artisti', 'Collezionisti', 'Musicisti', 'Poeti', 'Scrittori', 'Filosofi', 'Registi', 'Produttori', 'Scienziati', 'Designer', 'Imprenditori', 'Chef', 'Professori'].map((t, i) => ({ t, bg: i % 4 === 0 ? '#04141E' : 'transparent', ink: i % 4 === 0 ? '#B6F379' : '#04141E' })),
       evYears: ['Tutti', '2025', '2024', '2022'].map(y => ({ label: y, bg: y === evY ? '#45494E' : 'transparent', fg: y === evY ? '#F3F1EC' : '#45494E', pick: () => this.setState({ evY: y, pev: null }) })),
       pastEvents: PEV.filter(e => evY === 'Tutti' || e.y === evY).map((e, i) => ({ ...e, fill: this.state.pev === i ? 1 : 0, arrowX: this.state.pev === i ? '-8px' : '0px', enter: () => this.setState({ pev: i }) })),
       expCards: [
-        { n: '01 · Il primo arrivo', title: 'Scoprire la Villa', desc: 'Il parco delle sculture, la casa-museo e i percorsi tra arte e natura.', img: 'assets/img/home/1-villa-meriggio-scoprire.jpg', delay: 0, go: e => { e.preventDefault(); this.scrollToId('esp-arrivo'); } },
-        { n: '02 · Gli eventi', title: 'Tornare per un evento', desc: 'Incontri, salotti, concerti e serate in giardino.', img: 'assets/img/home/2-villa-meriggio-tornare-evento.jpg', delay: 150, go: e => { e.preventDefault(); this.scrollToId('esp-eventi'); } }
+        { n: '01 · Il primo arrivo', title: 'Scoprire la Villa', desc: 'Il parco delle sculture, la casa-museo e i percorsi tra arte e natura.', img: 'assets/img/home/1-villa-meriggio-scoprire.jpg', pos: '50% 50%', delay: 0, go: e => { e.preventDefault(); this.scrollToId('esp-arrivo'); } },
+        { n: '02 · Gli eventi', title: 'Tornare per un evento', desc: 'Incontri, salotti, concerti e serate in giardino.', img: 'assets/img/home/2-villa-meriggio-tornare-evento.jpg', pos: '50% 100%', delay: 150, go: e => { e.preventDefault(); this.scrollToId('esp-eventi'); } }
       ],
       expLines: [{ pre: 'Arrivare, scoprire, tornare.', end: '' }, { pre: 'Al Meriggio tutto è', end: '1' }].map(x => ({ ...x, pop, pen: popName === 'Petrol' ? 'oklch(0.82 0.1 200)' : 'oklch(0.78 0.13 265)' })),
       popOpts: Object.keys(POP).map(k => ({ label: k, hex: POP[k], bg: k === popName ? POP[k] : 'transparent', fg: k === popName ? '#FFFFFF' : '#45494E', pick: () => this.setState({ pop: k }) })),
