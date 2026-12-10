@@ -113,6 +113,7 @@ a:hover{color:#9C8752;}
     <button sc-camel-on-click="{{ goCm }}" style="all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:{{ cmTabBg }};color:{{ cmTabFg }};">Community</button>
     <button sc-camel-on-click="{{ goOs }}" style="all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:{{ osTabBg }};color:{{ osTabFg }};">Ospitalità</button>
     <button sc-camel-on-click="{{ goPg }}" style="all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:{{ pgTabBg }};color:{{ pgTabFg }};">Programmazione</button>
+    <button sc-camel-on-click="{{ goAr }}" style="all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:{{ arTabBg }};color:{{ arTabFg }};">Arte</button>
     <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
       <span style="width:1px;background:rgba(69,73,78,.2);margin:4px 4px;"></span>
       <sc-for list="{{ popOpts }}" as="o" hint-placeholder-count="2">
@@ -243,7 +244,7 @@ a:hover{color:#9C8752;}
       </div>
       <div data-reveal="up" sc-camel-on-mouse-leave="{{ unPacc }}" style="display:flex;gap:12px;height:clamp(440px,68vh,720px);">
         <sc-for list="{{ paths }}" as="p" hint-placeholder-count="3">
-          <a href="#" sc-camel-on-mouse-enter="{{ p.enter }}" style="position:relative;flex:{{ p.flex }};min-width:0;overflow:hidden;background:{{ p.bg }};color:{{ p.ink }};transition:flex .8s cubic-bezier(.2,.8,.2,1);">
+          <a href="{{ p.href }}" sc-camel-on-mouse-enter="{{ p.enter }}" style="position:relative;flex:{{ p.flex }};min-width:0;overflow:hidden;background:{{ p.bg }};color:{{ p.ink }};transition:flex .8s cubic-bezier(.2,.8,.2,1);">
             <img src="{{ p.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:{{ p.blend }};filter:{{ p.filter }};opacity:{{ p.op }};transform:scale({{ p.scale }});transition:opacity .6s, transform 1.2s cubic-bezier(.2,.8,.2,1);">
             <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,24,.42) 0%,rgba(20,22,24,0) 38%,rgba(20,22,24,.58) 100%);opacity:{{ p.gradOp }};transition:opacity .5s;"></div>
             <div style="position:absolute;left:0;top:0;padding:clamp(20px,2vw,32px);font-size:clamp(40px,4.6vw,84px);line-height:.9;font-weight:600;font-stretch:118%;letter-spacing:-.03em;">{{ p.title }}</div>
@@ -1224,7 +1225,7 @@ a:hover{color:#9C8752;}
         </div>
         <div data-reveal="up" data-delay="150" class="pr-r" style="padding-top:2.2em;display:flex;flex-direction:column;gap:20px;align-items:flex-start;">
           <p style="margin:0;font-size:clamp(16px,1.3vw,20px);line-height:1.5;color:#DADBDC;">La collezione permanente di arte moderna e contemporanea di Villa Meriggio riunisce opere e linguaggi differenti. Un patrimonio che dialoga con l’architettura, la natura e le persone, offrendo nuove occasioni di scoperta e riflessione.</p>
-          <button sc-camel-on-click="{{ goPercorsi }}" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:14px;background:#F3F1EC;color:#2E3034;padding:18px 24px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:background .3s;" style-hover="background:#C9B680">Esplora la collezione →</button>
+          <button sc-camel-on-click="{{ goAr }}" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:14px;background:#F3F1EC;color:#2E3034;padding:18px 24px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:background .3s;" style-hover="background:#C9B680">Esplora la collezione →</button>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(120px,11vw,200px);gap:12px;margin-bottom:clamp(40px,5vw,72px);">
@@ -2101,6 +2102,341 @@ a:hover{color:#9C8752;}
     </sc-if>
   </sc-if>
 
+  <!-- ================= PERCORSO ARTE ================= -->
+  <sc-if value="{{ isAr }}" hint-placeholder-val="{{ false }}">
+    <style>
+      @keyframes arWords{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-1.25em)}50%,70%{transform:translateY(-2.5em)}75%,95%{transform:translateY(-3.75em)}100%{transform:translateY(-5em)}}
+      @keyframes arArcOut{to{opacity:0}}
+      @keyframes arIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+      @keyframes arOpIn{from{opacity:0}to{opacity:1}}
+      .ar-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;}
+      .ar-l{grid-column:1 / span 7;} .ar-r{grid-column:8 / -1;}
+      .ar-ph{position:relative;overflow:hidden;background:#2E3034;}
+      .ar-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);}
+      .ar-hov:hover .ar-ph img{transform:scale(1.05);}
+      .ar-stripe::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 2px,transparent 2px 14px);pointer-events:none;}
+      .ar-or{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.6fr);gap:20px;align-items:baseline;padding:22px 0;border-top:1px solid rgba(69,73,78,.25);}
+      .ar-works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(32px,3.6vw,56px) clamp(16px,1.6vw,24px);}
+      .ar-work{display:flex;flex-direction:column;gap:12px;cursor:pointer;min-width:0;}
+      .ar-work .ar-ph{transition:transform .5s cubic-bezier(.2,.8,.2,1);}
+      .ar-work:hover .ar-ph{transform:translateY(-4px);}
+      .ar-work:hover .ar-wt{color:#9C8752;}
+      .ar-wt{transition:color .3s;}
+      .ar-art{position:relative;display:grid;grid-template-columns:56px minmax(0,1.1fr) minmax(0,1.5fr) 110px;gap:20px;align-items:center;padding:16px;border-top:1px solid rgba(69,73,78,.25);cursor:pointer;overflow:hidden;}
+      .ar-art::before{content:"";position:absolute;inset:0;background:var(--c);transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.7,0,.2,1);}
+      .ar-art:hover::before{transform:scaleY(1);}
+      .ar-art:hover{color:var(--i);}
+      .ar-art > *{position:relative;min-width:0;}
+      .ar-art{transition:color .35s;}
+      .ar-ev{display:grid;grid-template-columns:150px minmax(0,1fr) 180px;gap:28px;align-items:center;padding:22px 0;border-top:1px solid rgba(243,241,236,.2);}
+      .ar-ev .ar-ph{height:110px;opacity:.85;transition:opacity .3s;}
+      .ar-ev:hover .ar-ph{opacity:1;}
+      .ar-stack{position:relative;}
+      .ar-card{position:sticky;margin-bottom:20px;box-shadow:0 -14px 34px rgba(4,20,30,.14);}
+      .ar-card:last-child{margin-bottom:0;}
+      .ar-chead{display:flex;justify-content:space-between;align-items:center;gap:20px;height:60px;padding:0 clamp(16px,2vw,28px);box-sizing:border-box;border-bottom:1px solid currentColor;}
+      .ar-crow{display:grid;grid-auto-flow:column;grid-auto-columns:150px;gap:20px;overflow-x:auto;padding:20px clamp(16px,2vw,28px) 22px;scroll-snap-type:x mandatory;scrollbar-width:thin;}
+      .ar-mini{display:flex;flex-direction:column;gap:6px;cursor:pointer;min-width:0;scroll-snap-align:start;}
+      .ar-th{position:relative;aspect-ratio:4 / 5;background:rgba(255,255,255,.16);border:1px solid currentColor;display:flex;align-items:flex-end;padding:8px;box-sizing:border-box;font-size:40px;line-height:.8;font-weight:600;font-stretch:120%;letter-spacing:-.05em;transition:transform .4s cubic-bezier(.2,.8,.2,1);}
+      .ar-mini:hover .ar-th{transform:translateY(-3px);}
+      .ar-proj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.6vw,24px);}
+      .ar-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+      @media (max-width:1100px){ .ar-works{grid-template-columns:repeat(3,minmax(0,1fr));} .ar-proj{grid-template-columns:repeat(2,minmax(0,1fr));} }
+      @media (max-width:900px){
+        .ar-l,.ar-r{grid-column:1 / -1 !important;}
+        .ar-or{grid-template-columns:40px minmax(0,1fr);} .ar-or > :last-child{grid-column:2;}
+        .ar-works{grid-template-columns:repeat(2,minmax(0,1fr));}
+        .ar-art{grid-template-columns:40px minmax(0,1fr) auto;} .ar-art > .ar-hm{display:none;}
+        .ar-ev{grid-template-columns:96px minmax(0,1fr);} .ar-ev > .ar-ph, .ar-ev > .ar-noimg{display:none;}
+        .ar-proj,.ar-path{grid-template-columns:1fr;}
+        .ar-split > *{grid-column:1 / -1 !important;}
+        .ar-sticky{position:static !important;}
+      }
+    </style>
+
+    <nav style="position:fixed;right:0;top:0;bottom:0;width:200px;z-index:30;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 24px;background:rgba(243,241,236,.94);border-left:1px solid rgba(69,73,78,.12);">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#45494E;margin-bottom:12px;">In questa pagina</div>
+      <sc-for list="{{ arAnchors }}" as="n" hint-placeholder-count="6">
+        <button sc-camel-on-click="{{ n.onClick }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px;font-weight:{{ n.weight }};color:{{ n.color }};transition:color .3s;">
+          <span style="width:14px;height:14px;flex:none;background:{{ n.dot }};transform:scale({{ n.dotScale }});transition:transform .5s cubic-bezier(.3,1.6,.5,1), background .3s;"></span>{{ n.label }}
+        </button>
+      </sc-for>
+    </nav>
+
+    <div style="padding-right:200px;">
+
+    <!-- 01 Hero -->
+    <section id="ar-top" data-screen-label="Arte · Hero" style="background:#F3F1EC;color:#45494E;padding:clamp(16px,2vw,28px);">
+      <div style="position:relative;container-type:inline-size;width:100%;aspect-ratio:1618 / 1000;max-height:calc(100vh - 40px);margin:0 auto;max-width:calc((100vh - 40px) * 1.618);">
+        <div style="position:absolute;left:0%;top:0%;width:61.805%;height:100%;padding:6px;box-sizing:border-box;"><div style="position:relative;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,2cqw,32px);box-sizing:border-box;">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;animation:mrFade .8s ease .1s both;">
+            <span style="width:12px;height:12px;background:#FF6D04;"></span><span>Il tuo percorso</span>
+            <span style="display:inline-block;height:1.25em;overflow:hidden;line-height:1.25em;padding:0 10px;background:#FF6D04;color:#04141E;"><span style="display:flex;flex-direction:column;animation:arWords 9s cubic-bezier(.7,0,.2,1) 1.2s infinite;"><span>Opere</span><span>Artisti</span><span>Incontri</span><span>Visite</span><span>Opere</span></span></span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:clamp(12px,1.6cqw,24px);">
+            <h1 style="margin:0;font-size:clamp(32px,8cqw,160px);line-height:.88;font-weight:600;font-stretch:118%;letter-spacing:-.045em;">
+              <span style="display:block;overflow:hidden;padding-bottom:.1em;"><span style="display:block;animation:mrRise 1s cubic-bezier(.2,.8,.2,1) .15s both;">Arte</span></span>
+            </h1>
+            <p style="margin:0;max-width:32em;font-size:clamp(13px,1.35cqw,20px);line-height:1.5;animation:mrFade 1s ease .6s both;">Un percorso per chi ama l’arte: le opere della collezione e gli artisti che le hanno create, gli incontri che le hanno raccontate, i progetti che la Fondazione sostiene.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;animation:mrFade 1s ease .8s both;">
+              <button sc-camel-on-click="{{ arToColl }}" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px;background:#2E3034;color:#F3F1EC;padding:clamp(10px,1.1cqw,16px) clamp(14px,1.5cqw,24px);font-size:clamp(11px,.95cqw,14px);font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:background .3s, color .3s;" style-hover="background:#FF6D04;color:#04141E">Esplora la collezione ↓</button>
+              <button sc-camel-on-click="{{ arToEv }}" style="all:unset;cursor:pointer;font-size:clamp(11px,.95cqw,14px);font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid currentColor;padding-bottom:3px;">Eventi d’arte →</button>
+            </div>
+          </div>
+        </div></div>
+        <div style="position:absolute;left:61.805%;top:0%;width:38.195%;height:61.80%;padding:6px;box-sizing:border-box;"><div data-reveal="clip" style="position:relative;width:100%;height:100%;overflow:hidden;background:#2E3034;"><img src="{{ arICap }}" alt="La Cappella Sistina rivisitata da Jorge R. Pombo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div></div>
+        <div style="position:absolute;left:76.391%;top:61.80%;width:23.609%;height:38.20%;padding:6px;box-sizing:border-box;"><div data-reveal="clip" data-delay="150" style="position:relative;width:100%;height:100%;overflow:hidden;background:#2E3034;"><img src="{{ arIRil }}" alt="Un’opera della collezione" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div></div>
+        <div style="position:absolute;left:61.805%;top:76.40%;width:14.586%;height:23.60%;padding:6px;box-sizing:border-box;"><button sc-camel-on-click="{{ arToColl }}" data-reveal="pop" data-delay="300" style="all:unset;cursor:pointer;width:100%;height:100%;background:#092339;color:#8BFDC3;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(8px,1cqw,14px);box-sizing:border-box;transform-origin:top right;"><span style="font-size:clamp(8px,.75cqw,12px);font-weight:600;letter-spacing:.1em;text-transform:uppercase;">Collezione</span><span style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:clamp(20px,3cqw,52px);line-height:.85;font-weight:600;font-stretch:118%;letter-spacing:-.04em;">{{ arNO }}</span><span style="font-size:clamp(8px,.75cqw,12px);line-height:1.25;font-weight:600;">opere · {{ arNA }} artisti</span></span></button></div>
+        <div style="position:absolute;left:61.805%;top:61.80%;width:14.586%;height:14.60%;padding:6px;box-sizing:border-box;"><button sc-camel-on-click="{{ arToVisite }}" data-reveal="pop" data-delay="420" style="all:unset;cursor:pointer;width:100%;height:100%;background:#FF6D04;color:#04141E;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(8px,1cqw,14px);box-sizing:border-box;transform-origin:bottom right;"><span style="font-size:clamp(8px,.75cqw,12px);font-weight:600;letter-spacing:.1em;text-transform:uppercase;">Dal vivo</span><span style="font-size:clamp(11px,1.3cqw,22px);line-height:.95;font-weight:600;font-stretch:115%;letter-spacing:-.02em;">Visite guidate</span></button></div>
+        <svg sc-camel-view-box="0 0 1618 1000" sc-camel-preserve-aspect-ratio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;" fill="none" stroke-width="2">
+          <path d="M0 1000 A1000 1000 0 0 1 1000 0" stroke="#45494E" sc-camel-path-length="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:mrDraw 1.6s cubic-bezier(.6,0,.2,1) .4s forwards, arArcOut .9s ease 3.4s forwards;opacity:.5;"></path>
+          <path d="M1000 0 A618 618 0 0 1 1618 618 A382 382 0 0 1 1236 1000 A236 236 0 0 1 1000 764 A146 146 0 0 1 1146 618" stroke="#F3F1EC" sc-camel-path-length="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:mrDraw 1.4s cubic-bezier(.4,0,.2,1) 1.6s forwards, arArcOut .9s ease 3.4s forwards;"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 02 Perché l'arte -->
+    <section id="ar-valori" data-screen-label="Arte · Valori" style="background:#F3F1EC;color:#45494E;padding:clamp(56px,6vw,96px) clamp(24px,4vw,64px);">
+      <div class="ar-row" style="align-items:start;">
+        <div data-reveal="up" class="ar-l ar-sticky" style="grid-column:1 / span 5;display:flex;flex-direction:column;gap:18px;position:sticky;top:40px;">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">Perché l’arte</span><span style="padding:4px 8px;border:1.5px dashed #45494E;font-size:11px;font-weight:600;">Testi in bozza</span></div>
+          <h2 style="margin:0;font-size:clamp(34px,3.8vw,66px);line-height:.95;font-weight:600;font-stretch:115%;letter-spacing:-.03em;text-wrap:balance;">L’arte, al Meriggio, è un modo di guardare.</h2>
+          <p style="margin:0;font-size:clamp(16px,1.25vw,19px);line-height:1.55;">Fondazione Meriggio promuove e sostiene l’eccellenza artistica collaborando con curatori, gallerie, artisti emergenti e affermati. Ma la collezione non è un museo chiuso: è una delle forme con cui la Filosofia del Meriggio diventa esperienza.</p>
+          <button sc-camel-on-click="{{ arGoFil }}" style="all:unset;cursor:pointer;align-self:flex-start;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid currentColor;padding-bottom:3px;">La Filosofia del Meriggio →</button>
+        </div>
+        <div class="ar-r" style="grid-column:7 / -1;display:flex;flex-direction:column;border-bottom:1px solid rgba(69,73,78,.25);">
+          <div class="ar-or" data-reveal="up"><span style="font-size:13px;font-weight:600;">01</span><span style="font-size:clamp(22px,1.9vw,32px);font-weight:600;font-stretch:112%;letter-spacing:-.02em;">Natura</span><span style="font-size:16px;line-height:1.55;">Le opere vivono tra le sale e il parco, in dialogo continuo con il paesaggio del Mincio.</span></div>
+          <div class="ar-or" data-reveal="up" data-delay="80"><span style="font-size:13px;font-weight:600;">02</span><span style="font-size:clamp(22px,1.9vw,32px);font-weight:600;font-stretch:112%;letter-spacing:-.02em;">Visione esterna</span><span style="font-size:16px;line-height:1.55;">Lasciarsi incantare da un’opera per uscire dalle proprie abitudini e incontrare lo sguardo di un altro.</span></div>
+          <div class="ar-or" data-reveal="up" data-delay="160"><span style="font-size:13px;font-weight:600;">03</span><span style="font-size:clamp(22px,1.9vw,32px);font-weight:600;font-stretch:112%;letter-spacing:-.02em;">Visione interna</span><span style="font-size:16px;line-height:1.55;">Tornare a sé dopo l’incontro con la bellezza, con occhi nuovi sul presente.</span></div>
+          <div class="ar-or" data-reveal="up" data-delay="240"><span style="font-size:13px;font-weight:600;">04</span><span style="font-size:clamp(22px,1.9vw,32px);font-weight:600;font-stretch:112%;letter-spacing:-.02em;">Ispirazione</span><span style="font-size:16px;line-height:1.55;">L’arte come soglia: un invito a immaginare, a porre domande, a condividere idee.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 La collezione -->
+    <section id="ar-collezione" data-screen-label="Arte · Collezione" style="background:#E9E6DF;color:#45494E;padding:clamp(56px,7vw,112px) clamp(24px,4vw,64px);">
+      <div class="ar-row" style="align-items:start;margin-bottom:clamp(28px,3.5vw,48px);">
+        <div data-reveal="up" class="ar-l" style="display:flex;flex-direction:column;gap:18px;">
+          <div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">La collezione</div>
+          <h2 style="margin:0;font-size:clamp(36px,4.2vw,76px);line-height:.95;font-weight:600;font-stretch:115%;letter-spacing:-.03em;text-wrap:balance;">Le opere e gli artisti del Meriggio.</h2>
+        </div>
+        <p data-reveal="up" data-delay="150" class="ar-r" style="margin:0;padding-top:2.2em;font-size:clamp(16px,1.3vw,20px);line-height:1.5;">Una collezione permanente di arte moderna e contemporanea. Esplorala partendo da un’opera o da un artista: ogni scheda porta all’altra.</p>
+      </div>
+      <div style="position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:12px 0;margin-bottom:clamp(24px,3vw,40px);background:#E9E6DF;border-bottom:1px solid rgba(69,73,78,.25);">
+        <div role="tablist" aria-label="Naviga la collezione" style="display:flex;gap:0;border:1.5px solid #2E3034;">
+          <sc-for list="{{ arViews }}" as="v" hint-placeholder-count="2">
+            <button role="tab" sc-camel-on-click="{{ v.pick }}" style="all:unset;cursor:pointer;display:inline-flex;align-items:baseline;gap:10px;padding:14px 22px;background:{{ v.bg }};color:{{ v.ink }};font-size:15px;font-weight:600;transition:background .3s, color .3s;">{{ v.label }} <span style="font-size:12px;opacity:.7;">{{ v.n }}</span></button>
+          </sc-for>
+        </div>
+        <span style="font-size:12px;font-weight:600;padding:5px 9px;border:1.5px dashed #45494E;">Immagini delle opere da inserire</span>
+      </div>
+
+      <sc-if value="{{ arIsO }}" hint-placeholder-val="{{ true }}">
+        <div class="ar-stack">
+          <sc-for list="{{ arGroups }}" as="g" hint-placeholder-count="7">
+            <div class="ar-card" style="top:{{ g.top }};z-index:{{ g.z }};background:{{ g.bg }};color:{{ g.ink }};">
+              <div class="ar-chead"><span style="font-size:clamp(20px,1.9vw,30px);font-weight:600;font-stretch:118%;letter-spacing:-.03em;white-space:nowrap;">{{ g.label }}</span><span style="font-size:13px;font-weight:600;white-space:nowrap;">{{ g.n }}</span></div>
+              <div class="ar-crow">
+                <sc-for list="{{ g.works }}" as="w" hint-placeholder-count="5">
+                  <article class="ar-mini" sc-camel-on-click="{{ w.open }}">
+                    <div class="ar-th">{{ w.ini }}</div>
+                    <span style="font-size:15px;line-height:1.15;font-weight:600;font-stretch:108%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">{{ w.title }}</span>
+                    <button sc-camel-on-click="{{ w.openA }}" style="all:unset;cursor:pointer;align-self:flex-start;font-size:13px;font-weight:600;border-bottom:1px solid currentColor;">{{ w.artist }}</button>
+                    <span style="font-size:12px;opacity:.75;">{{ w.year }}</span>
+                  </article>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ arIsA }}" hint-placeholder-val="{{ false }}">
+        <div style="border-bottom:1px solid rgba(69,73,78,.25);">
+          <sc-for list="{{ arArtists }}" as="a" hint-placeholder-count="15">
+            <div class="ar-art" sc-camel-on-click="{{ a.open }}" style="--c:{{ a.bg }};--i:{{ a.ink }};">
+              <span style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:{{ a.bg }};color:{{ a.ink }};font-size:20px;font-weight:600;">{{ a.letter }}</span>
+              <span style="font-size:clamp(22px,2.1vw,36px);line-height:1;font-weight:600;font-stretch:115%;letter-spacing:-.025em;">{{ a.name }}</span>
+              <span class="ar-hm" style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;line-height:1.4;">
+                <sc-for list="{{ a.works }}" as="o" hint-placeholder-count="2"><button sc-camel-on-click="{{ o.open }}" style="all:unset;cursor:pointer;border-bottom:1px solid transparent;" style-hover="border-bottom-color:currentColor">{{ o.t }}</button></sc-for>
+              </span>
+              <span style="justify-self:end;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;white-space:nowrap;">{{ a.n }} <span style="font-size:20px;">→</span></span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </section>
+
+    <!-- 04 Eventi d'arte -->
+    <section id="ar-eventi" data-screen-label="Arte · Eventi" style="background:#2E3034;color:#F3F1EC;padding:clamp(56px,7vw,112px) clamp(24px,4vw,64px);">
+      <div class="ar-row" style="align-items:start;margin-bottom:clamp(28px,3.5vw,48px);">
+        <div data-reveal="up" class="ar-l" style="display:flex;flex-direction:column;gap:18px;">
+          <div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#C9B680;">Eventi d’arte</div>
+          <h2 style="margin:0;font-size:clamp(36px,4.2vw,76px);line-height:.95;font-weight:600;font-stretch:115%;letter-spacing:-.03em;text-wrap:balance;">Incontri, performance, visioni.</h2>
+        </div>
+        <p data-reveal="up" data-delay="150" class="ar-r" style="margin:0;padding-top:2.2em;font-size:clamp(16px,1.3vw,20px);line-height:1.5;color:#DADBDC;">Gli appuntamenti con cui la Fondazione ha portato l’arte al Meriggio, e quelli che verranno.</p>
+      </div>
+      <div data-reveal="up" class="ar-row ar-split" style="align-items:stretch;gap:12px;margin-bottom:clamp(48px,5vw,80px);">
+        <div style="grid-column:1 / span 4;background:#FF6D04;color:#04141E;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
+          <span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">In calendario</span>
+          <span style="font-size:clamp(26px,2.4vw,40px);line-height:1;font-weight:600;font-stretch:115%;letter-spacing:-.025em;">Nuovi appuntamenti in preparazione.</span>
+        </div>
+        <div style="grid-column:5 / -1;border:1px solid rgba(243,241,236,.25);padding:clamp(20px,2.2vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center;">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#C9B680;">Date da annunciare</span>
+            <span style="font-size:clamp(20px,1.8vw,30px);font-weight:600;font-stretch:112%;">Visite guidate alla collezione</span>
+            <span style="font-size:15px;line-height:1.5;color:#DADBDC;">Le prossime date di visite, incontri e performance dedicate all’arte saranno pubblicate nella programmazione culturale.</span>
+          </div>
+          <button sc-camel-on-click="{{ arGoProg }}" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px;background:#F3F1EC;color:#2E3034;padding:16px 22px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:background .3s;" style-hover="background:#C9B680">Programmazione →</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-bottom:8px;">
+        <span style="font-size:clamp(22px,2vw,32px);font-weight:600;font-stretch:112%;">L’archivio</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <sc-for list="{{ arYears }}" as="y" hint-placeholder-count="5"><button sc-camel-on-click="{{ y.pick }}" style="all:unset;cursor:pointer;padding:8px 14px;border:1.5px solid #F3F1EC;background:{{ y.bg }};color:{{ y.ink }};font-size:13px;font-weight:600;transition:background .3s, color .3s;">{{ y.y }}</button></sc-for>
+        </div>
+      </div>
+      <div style="border-bottom:1px solid rgba(243,241,236,.2);">
+        <sc-for list="{{ arEvents }}" as="e" hint-placeholder-count="9">
+          <div class="ar-ev">
+            <span style="font-size:clamp(16px,1.3vw,20px);font-weight:600;font-stretch:110%;">{{ e.date }}</span>
+            <div style="display:flex;flex-direction:column;gap:6px;min-width:0;">
+              <span style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#C9B680;">{{ e.type }}</span>
+              <span style="font-size:clamp(19px,1.6vw,26px);line-height:1.1;font-weight:600;font-stretch:112%;letter-spacing:-.01em;">{{ e.title }}</span>
+              <span style="font-size:14px;color:#B9BBBE;">{{ e.who }}</span>
+            </div>
+            <sc-if value="{{ e.hasImg }}" hint-placeholder-val="{{ true }}"><div class="ar-ph"><img src="{{ e.img }}" alt=""></div></sc-if>
+            <sc-if value="{{ e.noImg }}" hint-placeholder-val="{{ false }}"><div class="ar-noimg" style="height:110px;border:1px dashed rgba(243,241,236,.3);display:flex;align-items:center;justify-content:center;font-size:11px;color:#8A8C8F;text-align:center;padding:8px;">Foto da inserire</div></sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ arEvMore }}" hint-placeholder-val="{{ true }}">
+        <button sc-camel-on-click="{{ arEvToggle }}" style="all:unset;cursor:pointer;margin-top:24px;display:inline-flex;align-items:center;gap:12px;border:1.5px solid #F3F1EC;color:#F3F1EC;padding:14px 20px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:background .3s, color .3s;" style-hover="background:#F3F1EC;color:#2E3034">{{ arEvLabel }}</button>
+      </sc-if>
+    </section>
+
+    <!-- 05 Progetti -->
+    <section id="ar-progetti" data-screen-label="Arte · Progetti" style="background:#F3F1EC;color:#45494E;padding:clamp(56px,7vw,112px) clamp(24px,4vw,64px);">
+      <div class="ar-row" style="align-items:end;margin-bottom:clamp(28px,3.5vw,48px);">
+        <div data-reveal="up" class="ar-l" style="display:flex;flex-direction:column;gap:18px;">
+          <div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">Meriggio Arte</div>
+          <h2 style="margin:0;font-size:clamp(34px,3.8vw,66px);line-height:.95;font-weight:600;font-stretch:115%;letter-spacing:-.03em;text-wrap:balance;">I progetti che sosteniamo.</h2>
+        </div>
+        <div data-reveal="up" data-delay="150" class="ar-r"><button sc-camel-on-click="{{ arGoProgetti }}" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px;border:1.5px solid #2E3034;color:#2E3034;padding:16px 22px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:background .3s, color .3s;" style-hover="background:#2E3034;color:#F3F1EC">Tutti i progetti →</button></div>
+      </div>
+      <div class="ar-proj">
+        <sc-for list="{{ arProj }}" as="p" hint-placeholder-count="4">
+          <article class="ar-work ar-hov" sc-camel-on-click="{{ p.open }}">
+            <div class="ar-ph" style="aspect-ratio:4 / 3;"><img src="{{ p.img }}" alt=""></div>
+            <h3 class="ar-wt" style="margin:0;font-size:clamp(19px,1.5vw,25px);line-height:1.05;font-weight:600;font-stretch:112%;letter-spacing:-.015em;">{{ p.title }}</h3>
+            <span style="font-size:14px;">{{ p.sub }}</span>
+            <span style="align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid currentColor;padding-bottom:3px;">Scheda progetto →</span>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- 06 Visite guidate -->
+    <section id="ar-visite" data-screen-label="Arte · Visite guidate" style="background:#E9E6DF;color:#45494E;padding:clamp(56px,7vw,112px) clamp(24px,4vw,64px);">
+      <div class="ar-row ar-split" style="align-items:stretch;">
+        <div data-reveal="clip" class="ar-ph" style="grid-column:1 / span 4;min-height:clamp(280px,28vw,460px);"><img src="{{ arIVis1 }}" alt="Visita guidata alla collezione"></div>
+        <div data-reveal="clip" data-delay="120" class="ar-ph" style="grid-column:5 / span 3;min-height:clamp(280px,28vw,460px);"><img src="{{ arIVis2 }}" alt=""></div>
+        <div data-reveal="up" data-delay="200" style="grid-column:8 / -1;display:flex;flex-direction:column;justify-content:space-between;gap:22px;">
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">Visite guidate alla collezione</div>
+            <h2 style="margin:0;font-size:clamp(30px,3vw,52px);line-height:.95;font-weight:600;font-stretch:115%;letter-spacing:-.03em;text-wrap:balance;">Un percorso tra le sale e il parco.</h2>
+            <p style="margin:0;font-size:16px;line-height:1.55;">In occasioni speciali la Fondazione apre le sue porte: una guida racconta la storia della Villa, dal 1917 a oggi, e accompagna alla scoperta delle opere della collezione, tra gli interni e il grande parco.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <button sc-camel-on-click="{{ arGoVisita }}" style="all:unset;cursor:pointer;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:16px;background:#2E3034;color:#F3F1EC;padding:20px 24px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:background .3s, color .3s;" style-hover="background:#FF6D04;color:#04141E">Richiedi una visita <span style="font-size:20px;">→</span></button>
+            <button sc-camel-on-click="{{ arGoProg }}" style="all:unset;cursor:pointer;align-self:flex-start;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid currentColor;padding-bottom:3px;">Le prossime date in programmazione →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Continua il percorso -->
+    <section data-screen-label="Arte · Continua il percorso" style="background:#F3F1EC;color:#45494E;padding:clamp(48px,5vw,80px) clamp(24px,4vw,64px);">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:20px;">
+        <span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">Continua il percorso</span>
+        <button sc-camel-on-click="{{ arBack }}" style="all:unset;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid currentColor;padding-bottom:3px;">Crea il tuo percorso →</button>
+      </div>
+      <div class="ar-path">
+        <div style="background:#FF6D04;color:#04141E;padding:24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;"><span style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;">Sei qui</span><span style="font-size:clamp(30px,3vw,52px);line-height:.9;font-weight:600;font-stretch:118%;letter-spacing:-.04em;">Arte</span></div>
+        <button sc-camel-on-click="{{ arNext }}" style="all:unset;cursor:pointer;box-sizing:border-box;background:#B6F379;color:#04141E;padding:24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-4px)"><span style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;">Prossimo</span><span style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:clamp(30px,3vw,52px);line-height:.9;font-weight:600;font-stretch:118%;letter-spacing:-.04em;">Natura</span><span style="font-size:24px;">→</span></span></button>
+        <button sc-camel-on-click="{{ arNext2 }}" style="all:unset;cursor:pointer;box-sizing:border-box;background:#64DBE8;color:#04141E;padding:24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-4px)"><span style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;">Poi</span><span style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:clamp(30px,3vw,52px);line-height:.9;font-weight:600;font-stretch:118%;letter-spacing:-.04em;">Persone</span><span style="font-size:24px;">→</span></span></button>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section data-screen-label="Arte · Newsletter" style="background:#FF6D04;color:#04141E;padding:clamp(40px,5vw,72px) clamp(24px,4vw,64px);">
+      <div data-reveal="up" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center;">
+        <div style="grid-column:1 / span 6;display:flex;flex-direction:column;gap:12px;">
+          <div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">Newsletter</div>
+          <div style="font-size:clamp(28px,3.2vw,56px);line-height:.98;font-weight:600;font-stretch:118%;letter-spacing:-.03em;text-wrap:balance;">Il programma del Meriggio, ogni mese nella tua casella.</div>
+        </div>
+        <div style="grid-column:8 / -1;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;border:1.5px solid #04141E;">
+            <input type="email" placeholder="La tua email" aria-label="Email" style="flex:1;min-width:0;border:0;outline:0;background:transparent;padding:18px 20px;font:inherit;font-size:16px;color:#04141E;">
+            <button sc-camel-on-click="{{ nlSubmit }}" style="all:unset;cursor:pointer;background:#04141E;color:#FFFFFF;padding:18px 26px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:background .3s;" style-hover="background:#002FA7">{{ nlLabel }}</button>
+          </div>
+          <span style="font-size:12px;">Iscrivendoti accetti la privacy policy. Puoi cancellarti in ogni momento.</span>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- Scheda opera / artista -->
+    <sc-if value="{{ arDetOn }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;inset:0;z-index:85;display:flex;justify-content:flex-end;">
+        <div sc-camel-on-click="{{ arClose }}" style="position:absolute;inset:0;background:rgba(20,22,24,.45);animation:arOpIn .4s ease both;"></div>
+        <div role="dialog" aria-label="Scheda" style="position:relative;width:min(720px,94vw);height:100%;overflow-y:auto;background:#F3F1EC;color:#45494E;animation:arIn .55s cubic-bezier(.2,.8,.2,1) both;">
+          <button sc-camel-on-click="{{ arClose }}" aria-label="Chiudi" style="all:unset;cursor:pointer;position:absolute;right:20px;top:20px;z-index:3;width:44px;height:44px;border-radius:50%;background:#F3F1EC;color:#2E3034;display:flex;align-items:center;justify-content:center;font-size:18px;">✕</button>
+          <sc-if value="{{ arDetO }}" hint-placeholder-val="{{ true }}">
+            <div class="ar-ph ar-stripe" style="height:clamp(260px,42vh,420px);background:{{ arDBg }};color:{{ arDInk }};">
+              <span style="position:absolute;left:24px;top:24px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">Scheda opera</span>
+              <span style="position:absolute;left:24px;bottom:20px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;">Immagine dell’opera da inserire</span>
+            </div>
+            <div style="padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:24px;">
+              <span style="font-size:clamp(30px,3.2vw,50px);line-height:.98;font-weight:600;font-stretch:115%;letter-spacing:-.03em;text-wrap:balance;">{{ arDTitle }}</span>
+              <div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px 24px;border-top:1px solid rgba(69,73,78,.25);padding-top:18px;font-size:15px;line-height:1.5;">
+                <span style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding-top:3px;">Artista</span><button sc-camel-on-click="{{ arDGoA }}" style="all:unset;cursor:pointer;justify-self:start;font-weight:600;border-bottom:1.5px solid currentColor;">{{ arDArtist }} →</button>
+                <span style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding-top:3px;">Anno</span><span>{{ arDYear }}</span>
+                <span style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding-top:3px;">Tecnica e note</span><span>{{ arDTech }}</span>
+                <span style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding-top:3px;">Dove si trova</span><span>Da completare</span>
+                <span style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding-top:3px;">L’opera</span><span>Descrizione e chiave di lettura da completare.</span>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ arDetA }}" hint-placeholder-val="{{ false }}">
+            <div class="ar-stripe" style="position:relative;padding:clamp(28px,3.4vw,48px);padding-top:80px;background:{{ arDBg }};color:{{ arDInk }};display:flex;flex-direction:column;gap:12px;">
+              <span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">Scheda artista · {{ arDCount }}</span>
+              <span style="font-size:clamp(38px,4.6vw,76px);line-height:.92;font-weight:600;font-stretch:118%;letter-spacing:-.04em;">{{ arDArtist }}</span>
+            </div>
+            <div style="padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:22px;">
+              <p style="margin:0;font-size:16px;line-height:1.6;">{{ arDNote }}</p>
+              <span style="font-size:13px;color:#8A8C8F;">Biografia completa e ritratto da inserire.</span>
+            </div>
+          </sc-if>
+          <div style="padding:0 clamp(24px,3vw,44px) clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:22px;">
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <span style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;">Opere in collezione</span>
+              <sc-for list="{{ arDWorks }}" as="o" hint-placeholder-count="3">
+                <button sc-camel-on-click="{{ o.open }}" style="all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:12px 10px;border-bottom:1px solid rgba(69,73,78,.2);background:{{ o.cur }};font-size:16px;font-weight:600;font-stretch:108%;"><span>{{ o.t }}</span><span style="font-weight:500;white-space:nowrap;">{{ o.y }} →</span></button>
+              </sc-for>
+            </div>
+            <sc-if value="{{ arDHasEv }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <span style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;">Al Meriggio</span>
+                <sc-for list="{{ arDEv }}" as="e" hint-placeholder-count="1"><div style="display:flex;gap:16px;padding:12px 0;border-bottom:1px solid rgba(69,73,78,.2);font-size:15px;"><span style="font-weight:600;white-space:nowrap;">{{ e.date }}</span><span>{{ e.title }}</span></div></sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </sc-if>
+
   <!-- Fondazione: unisciti + newsletter -->
   <sc-if value="{{ isFond }}" hint-placeholder-val="{{ false }}">
     <div style="padding-right:200px;">
@@ -2198,7 +2534,7 @@ a:hover{color:#9C8752;}
 </x-dc>
 <script type="text/x-dc" data-dc-script="" data-props="{&quot;heroColor&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Blu Klein&quot;,&quot;Petrol&quot;],&quot;default&quot;:&quot;Blu Klein&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;photoFilter&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Colore&quot;,&quot;Antracite&quot;],&quot;default&quot;:&quot;Colore&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
-  state = { page: 'fondazione', menu: false, active: 'manifesto', hov: null, row: null, acc: 0, pacc: null, ev: null, tr: null, pop: null, amb: 0, evY: 'Tutti', pev: null, esp: 0, espEd: 0, espFade: false, prCat: 'tutti', prDet: null, prFade: false, cmV: 0, cmFade: false, cmSup: false, cmForm: false, cmSent: false, cmErr: '', osF: 'tutti', osFade: false, osView: 'cat', osDet: null, osSent: false, osErr: '', pgEmpty: false, pgToast: '', pgNl: false, pgNlErr: '' };
+  state = { page: 'fondazione', menu: false, active: 'manifesto', hov: null, row: null, acc: 0, pacc: null, ev: null, tr: null, pop: null, amb: 0, evY: 'Tutti', pev: null, esp: 0, espEd: 0, espFade: false, prCat: 'tutti', prDet: null, prFade: false, cmV: 0, cmFade: false, cmSup: false, cmForm: false, cmSent: false, cmErr: '', osF: 'tutti', osFade: false, osView: 'cat', osDet: null, osSent: false, osErr: '', pgEmpty: false, pgToast: '', pgNl: false, pgNlErr: '', arView: 'opere', arY: 'Tutti', arDet: null };
 
   autoAdvance() {
     const st = document.getElementById('home-stage');
@@ -2211,9 +2547,9 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
-    if (window.location.hash.length > 1) { const h = decodeURIComponent(window.location.hash.slice(1)); setTimeout(() => this.scrollToId(h), 300); }
     this._auto = setTimeout(() => this.autoAdvance(), 2900);
-    this.onKey = e => { if (e.key === 'Escape') this.setState({ menu: false, prDet: null, cmForm: false, osDet: null }); };
+    if (window.location.hash.length > 1) { const h = decodeURIComponent(window.location.hash.slice(1)); setTimeout(() => this.scrollToId(h), 300); }
+    this.onKey = e => { if (e.key === 'Escape') this.setState({ menu: false, prDet: null, cmForm: false, osDet: null, arDet: null }); };
     this.onScroll = () => {
       const vh = window.innerHeight, cl = v => Math.max(0, Math.min(1, v));
       const st = document.getElementById('home-stage');
@@ -2251,8 +2587,8 @@ class Component extends DCLogic {
         const cap = el.querySelector('[data-grow-cap]'), c = cl((p - .6) / .3);
         if (cap) { cap.style.opacity = c; cap.style.transform = 'translateY(' + (1 - c) * 40 + 'px)'; }
       });
-      if (this.state.page !== 'fondazione' && this.state.page !== 'esperienze' && this.state.page !== 'progetti' && this.state.page !== 'community' && this.state.page !== 'ospitalita' && this.state.page !== 'programmazione') return;
-      const ids = this.state.page === 'programmazione' ? ['pg-top', 'pg-programma', 'pg-archivio', 'pg-newsletter'] : this.state.page === 'ospitalita' ? ['os-top', 'os-villa', 'os-spazi', 'os-evento'] : this.state.page === 'community' ? ['cm-amici', 'cm-sostegno', 'cm-progetti', 'cm-chiusura'] : this.state.page === 'progetti' ? ['pr-top', 'pr-evidenza', 'pr-archivio', 'pr-patrimonio', 'pr-collab', 'pr-chiusura'] : this.state.page === 'esperienze' ? ['esp-top', 'esp-villa', 'esp-cartelle', 'esp-forme', 'esp-prossimo'] : ['manifesto', 'chi-siamo', 'ambiti', 'colloqui', 'amici', 'progetti-fond', 'eventi-passati', 'filosofia', 'la-villa'];
+      if (this.state.page !== 'fondazione' && this.state.page !== 'esperienze' && this.state.page !== 'progetti' && this.state.page !== 'community' && this.state.page !== 'ospitalita' && this.state.page !== 'programmazione' && this.state.page !== 'arte') return;
+      const ids = this.state.page === 'arte' ? ['ar-top', 'ar-valori', 'ar-collezione', 'ar-eventi', 'ar-progetti', 'ar-visite'] : this.state.page === 'programmazione' ? ['pg-top', 'pg-programma', 'pg-archivio', 'pg-newsletter'] : this.state.page === 'ospitalita' ? ['os-top', 'os-villa', 'os-spazi', 'os-evento'] : this.state.page === 'community' ? ['cm-amici', 'cm-sostegno', 'cm-progetti', 'cm-chiusura'] : this.state.page === 'progetti' ? ['pr-top', 'pr-evidenza', 'pr-archivio', 'pr-patrimonio', 'pr-collab', 'pr-chiusura'] : this.state.page === 'esperienze' ? ['esp-top', 'esp-villa', 'esp-cartelle', 'esp-forme', 'esp-prossimo'] : ['manifesto', 'chi-siamo', 'ambiti', 'colloqui', 'amici', 'progetti-fond', 'eventi-passati', 'filosofia', 'la-villa'];
       let cur = ids[0];
       for (const id of ids) {
         const el = document.getElementById(id);
@@ -2368,9 +2704,9 @@ class Component extends DCLogic {
     });
     const pathCols = [C.arancio, C.lime, C.turchese];
     const paths = [
-      { title: 'Arte', img: 'assets/img/home/3-fondazione-meriggio-percorso-arte.jpg', desc: 'Le opere e gli artisti della collezione, tra immagini, storie e nuove prospettive.' },
-      { title: 'Natura', img: 'assets/img/home/4-fondazione-meriggio-percorso-natura.jpg', desc: 'I giardini e gli angoli della Villa, tra paesaggi, fioriture e curiosità da scoprire.' },
-      { title: 'Persone', img: 'assets/img/home/5-fondazione-meriggio-percorso-persone.jpg', desc: 'I protagonisti del Meriggio, attraverso incontri, racconti e testimonianze.' }
+      { title: 'Arte', href: 'arte.html', img: 'assets/img/home/3-fondazione-meriggio-percorso-arte.jpg', desc: 'Le opere e gli artisti della collezione, tra immagini, storie e nuove prospettive.' },
+      { title: 'Natura', href: '#', img: 'assets/img/home/4-fondazione-meriggio-percorso-natura.jpg', desc: 'I giardini e gli angoli della Villa, tra paesaggi, fioriture e curiosità da scoprire.' },
+      { title: 'Persone', href: '#', img: 'assets/img/home/5-fondazione-meriggio-percorso-persone.jpg', desc: 'I protagonisti del Meriggio, attraverso incontri, racconti e testimonianze.' }
     ].map((p, i) => {
       const on = pacc === i, L = this.nat(on);
       return { ...p, ...L, gradOp: 1, flex: pacc === null ? 1 : on ? 2.3 : .8, scale: on ? 1.06 : 1, descOp: on || pacc === null ? 1 : 0, descY: on || pacc === null ? '0px' : '20px', enter: () => this.setState({ pacc: i }) };
@@ -2517,6 +2853,68 @@ class Component extends DCLogic {
     ];
     const pgShow = !this.state.pgEmpty;
     const pgToast = msg => { this.setState({ pgToast: msg }); clearTimeout(this._pgT); this._pgT = setTimeout(() => this.setState({ pgToast: '' }), 2600); };
+    const AB = 'assets/img/arte/';
+    const ARI = { cappella: AB + 'cappella.jpg', giudizio: AB + 'giudizio.jpg', urano: AB + 'urano.jpg', terzo: AB + 'terzo.jpg', trione: AB + 'trione.jpg', camerun: AB + 'camerun.jpg', ottodix: AB + 'ottodix.jpg', afran: AB + 'afran.jpg', festival: AB + 'festival.jpg', aiweiwei: AB + 'aiweiwei.jpg', predator: AB + 'predator.jpg', rilievo: AB + 'rilievo.jpg', visite1: AB + 'visite1.jpg', visite2: AB + 'visite2.jpg' };
+    const ARP = [['#092339', '#8BFDC3'], ['#FF6D04', '#04141E'], ['#64DBE8', '#04141E'], ['#B6F379', '#04141E'], ['#8BFDC3', '#092339'], ['#2E3034', '#F3F1EC'], ['#C9B680', '#2E3034']];
+    const ARA = [
+      { id: 'afran', name: 'Afran', sort: 'Afran', ev: ['liberation'], note: 'Protagonista della live performance «Liberation» al Meriggio, 29 agosto 2024.' },
+      { id: 'bertin', name: 'Marco Bertin', sort: 'Bertin Marco', ev: [], note: '' },
+      { id: 'bonfa', name: 'Carlo Bonfà', sort: 'Bonfà Carlo', ev: [], note: '' },
+      { id: 'bornefeld', name: 'Julia Bornefeld', sort: 'Bornefeld Julia', ev: [], note: 'Tra gli artisti del progetto «Urano» del Movimento Arte Etica.' },
+      { id: 'gentile', name: 'Gianfranco Gentile', sort: 'Gentile Gianfranco', ev: [], note: 'Tra gli artisti del progetto «Urano» del Movimento Arte Etica.' },
+      { id: 'kapoor', name: 'Anish Kapoor', sort: 'Kapoor Anish', ev: [], note: '' },
+      { id: 'kiefer', name: 'Anselm Kiefer', sort: 'Kiefer Anselm', ev: ['prologo'], note: 'Alla sua poetica è stata dedicata la lezione show «Prologo celeste» di Vincenzo Trione, 30 gennaio 2025.' },
+      { id: 'mezzadri', name: 'Matteo Mezzadri', sort: 'Mezzadri Matteo', ev: [], note: 'Tra gli artisti del progetto «Urano» del Movimento Arte Etica.' },
+      { id: 'mitoraj', name: 'Igor Mitoraj', sort: 'Mitoraj Igor', ev: [], note: '' },
+      { id: 'nunez', name: 'Marina Núñez', sort: 'Núñez Marina', ev: [], note: '' },
+      { id: 'pedrazzini', name: 'Sonia Pedrazzini', sort: 'Pedrazzini Sonia', ev: [], note: '«Gli Scacchi del Meriggio» è un’installazione site-specific sul Largo della Metafisica.' },
+      { id: 'plensa', name: 'Jaume Plensa', sort: 'Plensa Jaume', ev: [], note: '' },
+      { id: 'pombo', name: 'Jorge R. Pombo', sort: 'Pombo Jorge', ev: [], note: 'Amico del Meriggio. La Fondazione sostiene il suo progetto della Cappella Sistina rivisitata in scala 1:1.' },
+      { id: 'salvetti', name: 'Alberto Salvetti', sort: 'Salvetti Alberto', ev: [], note: 'Tra gli artisti del progetto «Urano» del Movimento Arte Etica.' },
+      { id: 'valdes', name: 'Manolo Valdés', sort: 'Valdés Manolo', ev: [], note: '' },
+      { id: 'zannier', name: 'Alessandro Zannier', sort: 'Zannier Alessandro', ev: ['entanglement', 'arca'], note: 'Con Ottodix Ensemble ha portato al Meriggio «Entanglement» e il concept «ARCA», agosto 2022. Tra gli artisti del progetto «Urano».' }
+    ];
+    const ARO = [
+      ['afran', 'Amanita in the city of New York', '2022', ''], ['afran', 'Amanita in the Museum', '2022', ''], ['afran', 'Laocoonte rammendato', '2025', ''],
+      ['bertin', 'IN CASE OF WAR – Venere di Canova', '2018', ''],
+      ['bonfa', 'Migranti', '2000', ''],
+      ['bornefeld', 'Polimorphic Fields', '2016', ''], ['bornefeld', 'Rosette I', '2023', ''],
+      ['gentile', 'Forse si salveranno le meduse', '2020', ''], ['gentile', 'Venere nella foresta di cemento', '2022', ''],
+      ['kapoor', 'Cobalt Blue to Clear', '', ''],
+      ['kiefer', 'Cristallo di Rocca', '2015–2017', ''], ['kiefer', 'Sol invictus Elagabal', '2015–2017', ''],
+      ['mezzadri', 'La materia oscura', '2021', ''],
+      ['mitoraj', 'Ikaria con bretelle', '1996', ''], ['mitoraj', 'Sonno Grande', '2004', ''], ['mitoraj', 'Testa iberica', '1989', ''], ['mitoraj', 'Nudo', '2002', 'In sede dal 2022 al 2025'],
+      ['nunez', 'MetaEpica #249–#253', '2022', 'NFT, Digital Art'],
+      ['pedrazzini', 'Scacchi del Meriggio', '2022', 'Installazione site-specific'], ['pedrazzini', 'Testa Metafisica', '2022', 'Ceramica dipinta a mano'],
+      ['plensa', 'Julia', '2018', ''], ['plensa', 'Infinito che non ha fine', '2023', ''],
+      ['pombo', 'La Libertà che guida il popolo', '2021', ''], ['pombo', 'Ascensione dell’Anima', '2023', 'Variazione sulla Cappella Sistina di Michelangelo'], ['pombo', 'La Creazione di Adamo', '2023', 'Variazione sulla Cappella Sistina di Michelangelo'],
+      ['salvetti', 'Fotogramma della Performance: Pedido ao Javalì Conquistador', '', '100 × 100 cm'],
+      ['valdes', 'Las Meninas – Reina Mariana', '2019', ''], ['valdes', 'Perfil con Sombrero Blanco', '2007', ''],
+      ['zannier', 'Toxic Aurora #1', '2022', ''], ['zannier', 'Hyperobject Still Life #13', '2021', '']
+    ].map(([a, title, year, tech], i) => ({ id: 'o' + i, a, title, year, tech }));
+    const ARE = [
+      { id: 'predator', y: '2026', date: '23.06.2026', type: 'Live performance', title: 'Predator', who: 'Caterina Notte · a cura di Alessandra Pacilli e Sandro Orlandi Stagl', img: ARI.predator },
+      { id: 'sierra', y: '2026', date: '17.04.2026', type: 'Conferenza stampa', title: 'Biennale Arte 2026 · Padiglione della Sierra Leone', who: 'Ideato e curato da Willy Montini e Sandro Orlandi Stagl', img: '' },
+      { id: 'changan', y: '2025', date: '06–08.10.2025', type: 'Prima proiezione', title: 'Chang’an Boulevard, 2004 (Winter)', who: 'Ai Weiwei · con ARTantide Gallery e Verona ArtWeek', img: ARI.aiweiwei },
+      { id: 'festival', y: '2025', date: '30.06.2025', type: 'Festival della Bellezza', title: 'La meraviglia della grande Parigi 1900–1920', who: 'Jacopo Veneziani', img: ARI.festival },
+      { id: 'prologo', y: '2025', date: '30.01.2025', type: 'Lezione show', title: 'Prologo celeste. Una lezione su Anselm Kiefer', who: 'Vincenzo Trione', img: ARI.trione },
+      { id: 'liberation', y: '2024', date: '29.08.2024', type: 'Live performance', title: 'Liberation', who: 'Afran · con Sergio Baietta', img: ARI.afran },
+      { id: 'camerun', y: '2024', date: '13.03.2024', type: 'Conferenza stampa', title: 'Biennale Arte 2024 · Padiglione del Camerun', who: 'Ideato e curato da Sandro Orlandi Stagl', img: ARI.camerun },
+      { id: 'arca', y: '2022', date: '29.08.2022', type: 'Live performance', title: 'ARCA', who: 'Alessandro Zannier e Ottodix Ensemble', img: '' },
+      { id: 'entanglement', y: '2022', date: '22.08.2022', type: 'Live performance', title: 'Entanglement', who: 'Ottodix Ensemble · Alessandro Zannier', img: ARI.ottodix }
+    ];
+    const arAi = id => ARA.findIndex(a => a.id === id);
+    const arCol = id => ARP[arAi(id) % ARP.length];
+    const arA = id => ARA.find(a => a.id === id);
+    const ARG = [['1989–1999', 1980, 1999], ['2000–2009', 2000, 2009], ['2015–2019', 2010, 2019], ['2020–2021', 2020, 2021], ['2022', 2022, 2022], ['2023–2025', 2023, 2030], ['Anno da completare', 0, 0]];
+    const arYr = o => parseInt(o.year, 10) || 0;
+    const arView = this.state.arView || 'opere';
+    const arY = this.state.arY || 'Tutti';
+    const arDet = this.state.arDet;
+    const arDO = arDet && arDet.k === 'o' ? ARO.find(o => o.id === arDet.id) : null;
+    const arDA = arDet ? arA(arDet.k === 'a' ? arDet.id : (arDO ? arDO.a : '')) : null;
+    const arOpenO = id => () => this.setState({ arDet: { k: 'o', id } });
+    const arOpenA = id => () => this.setState({ arDet: { k: 'a', id } });
     const osAskFor = name => { this.setState({ osDet: null }); setTimeout(() => { this.scrollToId('os-evento'); const el = document.getElementById('os-f-spazio'); if (el && name) el.value = name; }, 120); };
     const ph = tr ? tr.phase : 0;
     return {
@@ -2549,6 +2947,30 @@ class Component extends DCLogic {
       goOs: () => this.go('ospitalita'),
       isPg: page === 'programmazione', pgTabBg: page === 'programmazione' ? '#45494E' : 'transparent', pgTabFg: page === 'programmazione' ? '#F3F1EC' : '#45494E',
       goPg: () => this.go('programmazione'),
+      isAr: page === 'arte', arTabBg: page === 'arte' ? '#45494E' : 'transparent', arTabFg: page === 'arte' ? '#F3F1EC' : '#45494E',
+      goAr: () => this.go('arte'),
+      arAnchors: [['ar-top', 'Introduzione'], ['ar-valori', 'Perché l’arte'], ['ar-collezione', 'La collezione'], ['ar-eventi', 'Eventi d’arte'], ['ar-progetti', 'Progetti'], ['ar-visite', 'Visite guidate']].map(([id, label]) => ({ label, color: id === active ? '#2E3034' : '#8A8C8F', weight: id === active ? 600 : 500, dot: id === active ? '#C9B680' : 'rgba(69,73,78,.25)', dotScale: id === active ? 1 : .45, onClick: () => this.scrollToId(id) })),
+      arIRil: ARI.rilievo, arICap: ARI.cappella, arIVis1: ARI.visite1, arIVis2: ARI.visite2, arToColl: () => this.scrollToId('ar-collezione'), arToEv: () => this.scrollToId('ar-eventi'), arToVisite: () => this.scrollToId('ar-visite'),
+      arNO: ARO.length, arNA: ARA.length,
+      arViews: [['opere', 'Per opera', ARO.length], ['artisti', 'Per artista', ARA.length]].map(([id, label, n]) => ({ label, n, bg: id === arView ? '#2E3034' : 'transparent', ink: id === arView ? '#F3F1EC' : '#2E3034', pick: () => this.setState({ arView: id }) })),
+      arIsO: arView === 'opere', arIsA: arView === 'artisti',
+      arGroups: ARG.map(([label, a, b], i) => { const ws = ARO.filter(o => { const y = arYr(o); return a === 0 ? y === 0 : y >= a && y <= b; }).sort((x, z) => arYr(x) - arYr(z)); const c = ARP[i % ARP.length]; return { label, n: ws.length + (ws.length === 1 ? ' opera' : ' opere'), bg: c[0], ink: c[1], top: 'calc(84px + ' + (i * 60) + 'px)', z: i + 1, works: ws.map(o => ({ title: o.title, year: o.year || '—', artist: arA(o.a).name, ini: arA(o.a).name.split(' ').map(w => w[0]).join('').slice(0, 2), open: arOpenO(o.id), openA: e => { e.stopPropagation(); arOpenA(o.a)(); } })) }; }).filter(g => g.works.length),
+      arWorks: ARO.map((o, i) => { const c = arCol(o.a); return { ...o, n: String(i + 1).padStart(2, '0'), artist: arA(o.a).name, bg: c[0], ink: c[1], ini: arA(o.a).name.split(' ').map(w => w[0]).join('').slice(0, 2), meta: [o.year, o.tech].filter(Boolean).join(' · '), open: arOpenO(o.id), openA: e => { e.stopPropagation(); arOpenA(o.a)(); } }; }),
+      arArtists: ARA.map((a, i) => { const c = ARP[i % ARP.length], ws = ARO.filter(o => o.a === a.id); return { ...a, letter: a.sort[0], n: ws.length + (ws.length === 1 ? ' opera' : ' opere'), bg: c[0], ink: c[1], works: ws.map(o => ({ t: o.title, y: o.year, open: e => { e.stopPropagation(); arOpenO(o.id)(); } })), open: arOpenA(a.id) }; }),
+      arYears: ['Tutti', '2026', '2025', '2024', '2022'].map(y => ({ y, bg: y === arY ? '#2E3034' : 'transparent', ink: y === arY ? '#F3F1EC' : '#2E3034', pick: () => this.setState({ arY: y }) })),
+      arEvents: ARE.filter(e => arY === 'Tutti' || e.y === arY).slice(0, this.state.arEvAll || arY !== 'Tutti' ? 99 : 5).map(e => ({ ...e, hasImg: !!e.img, noImg: !e.img })),
+      arEvMore: arY === 'Tutti', arEvLabel: this.state.arEvAll ? 'Mostra meno' : 'Mostra tutto l’archivio (' + ARE.length + ')', arEvToggle: () => this.setState({ arEvAll: !this.state.arEvAll }),
+      arProj: [['cappella', 'La Cappella Sistina rivisitata', 'Jorge R. Pombo', ARI.cappella], ['giudizio', 'Giudizio Universale alla Fabbrica del Vapore', 'Jorge R. Pombo · Milano 2025', ARI.giudizio], ['urano', 'Urano', 'Movimento Arte Etica', ARI.urano], ['terzo', 'Il Terzo Paradiso', 'Michelangelo Pistoletto · Colfosco 2025', ARI.terzo]].map(([id, title, sub, img]) => ({ title, sub, img, open: () => { this.go('progetti'); this.setState({ prDet: id }); } })),
+      arDetOn: !!arDet, arDetO: !!arDO, arDetA: !!(arDet && arDet.k === 'a'), arClose: () => this.setState({ arDet: null }),
+      arDBg: arDA ? arCol(arDA.id)[0] : '#2E3034', arDInk: arDA ? arCol(arDA.id)[1] : '#F3F1EC',
+      arDTitle: arDO ? arDO.title : '', arDYear: arDO ? (arDO.year || 'Anno da completare') : '', arDTech: arDO ? (arDO.tech || 'Da completare') : '',
+      arDArtist: arDA ? arDA.name : '', arDNote: arDA ? (arDA.note || 'Biografia e legame con il Meriggio da completare.') : '',
+      arDGoA: () => arDA && this.setState({ arDet: { k: 'a', id: arDA.id } }),
+      arDWorks: arDA ? ARO.filter(o => o.a === arDA.id).map(o => ({ t: o.title, y: o.year || '—', cur: arDO && o.id === arDO.id ? '#C9B680' : 'transparent', open: arOpenO(o.id) })) : [],
+      arDCount: arDA ? ARO.filter(o => o.a === arDA.id).length + ' in collezione' : '',
+      arDEv: arDA ? ARE.filter(e => arDA.ev.includes(e.id)).map(e => ({ date: e.date, title: e.title })) : [], arDHasEv: !!(arDA && arDA.ev.length),
+      arGoVisita: () => goHomeAt('contatti'), arGoProg: () => this.go('programmazione'), arGoFil: () => goFondAt('filosofia'), arGoProgetti: () => this.go('progetti'),
+      arNext: () => pgToast('Il percorso Natura sarà sviluppato con la stessa struttura.'), arNext2: () => pgToast('Il percorso Persone sarà sviluppato con la stessa struttura.'), arBack: () => goHomeAt('esp-arrivo'),
       pgAnchors: [['pg-top', 'Introduzione'], ['pg-programma', 'In programma'], ['pg-archivio', 'L’archivio del Meriggio'], ['pg-newsletter', 'Newsletter']].map(([id, label]) => ({ label, color: id === active ? '#2E3034' : '#8A8C8F', weight: id === active ? 600 : 500, dot: id === active ? '#C9B680' : 'rgba(69,73,78,.25)', dotScale: id === active ? 1 : .45, onClick: () => this.scrollToId(id) })),
       pgToProg: () => this.scrollToId('pg-programma'), pgToArch: () => this.scrollToId('pg-archivio'), pgToNl: () => this.scrollToId('pg-newsletter'),
       pgHasEvents: pgShow, pgNoEvents: !pgShow,
@@ -2620,7 +3042,7 @@ class Component extends DCLogic {
       expLines: [{ pre: 'Arrivare, scoprire, tornare.', end: '' }, { pre: 'Al Meriggio tutto è', end: '1' }].map(x => ({ ...x, pop, pen: popName === 'Petrol' ? 'oklch(0.82 0.1 200)' : 'oklch(0.78 0.13 265)' })),
       popOpts: Object.keys(POP).map(k => ({ label: k, hex: POP[k], bg: k === popName ? POP[k] : 'transparent', fg: k === popName ? '#FFFFFF' : '#45494E', pick: () => this.setState({ pop: k }) })),
       stmtWords: 'Rendere la cultura accessibile, la bellezza condivisa, il sapere un’occasione di incontro.'.split(' '),
-      footerPadRight: (page === 'fondazione' || page === 'esperienze' || page === 'progetti' || page === 'community' || page === 'ospitalita' || page === 'programmazione') ? '200px' : '0',
+      footerPadRight: (page === 'fondazione' || page === 'esperienze' || page === 'progetti' || page === 'community' || page === 'ospitalita' || page === 'programmazione' || page === 'arte') ? '200px' : '0',
       espAnchors: [['esp-top', 'Introduzione'], ['esp-villa', 'Scoprire la Villa'], ['esp-cartelle', 'Le esperienze'], ['esp-forme', 'Altre forme di incontro'], ['esp-prossimo', 'Il prossimo incontro']].map(([id, label]) => ({ label, color: id === active ? '#2E3034' : '#8A8C8F', weight: id === active ? 600 : 500, dot: id === active ? '#C9B680' : 'rgba(69,73,78,.25)', dotScale: id === active ? 1 : .45, onClick: () => this.scrollToId(id) })),
       goHome: () => this.go('home'), goFond: () => this.go('fondazione'),
       openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
