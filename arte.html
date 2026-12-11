@@ -114,6 +114,7 @@ a:hover{color:#9C8752;}
     <button sc-camel-on-click="{{ goOs }}" style="all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:{{ osTabBg }};color:{{ osTabFg }};">Ospitalità</button>
     <button sc-camel-on-click="{{ goPg }}" style="all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:{{ pgTabBg }};color:{{ pgTabFg }};">Programmazione</button>
     <button sc-camel-on-click="{{ goAr }}" style="all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:{{ arTabBg }};color:{{ arTabFg }};">Arte</button>
+    <button sc-camel-on-click="{{ goCtPage }}" style="all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:{{ ctTabBg }};color:{{ ctTabFg }};">Contatti</button>
     <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
       <span style="width:1px;background:rgba(69,73,78,.2);margin:4px 4px;"></span>
       <sc-for list="{{ popOpts }}" as="o" hint-placeholder-count="2">
@@ -2437,6 +2438,169 @@ a:hover{color:#9C8752;}
     </sc-if>
   </sc-if>
 
+  <!-- ================= CONTATTI ================= -->
+  <sc-if value="{{ isCt }}" hint-placeholder-val="{{ false }}">
+    <style>
+      @keyframes ctArcOut{to{opacity:0}}
+      .ct-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;}
+      .ct-in{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid rgba(243,241,236,.3);border-radius:0;background:transparent;padding:10px 0 12px;font:inherit;font-size:18px;color:#F3F1EC;outline:0;color-scheme:dark;transition:border-color .3s;}
+      .ct-in:focus{border-bottom-color:#C9B680;}
+      .ct-in::placeholder{color:rgba(243,241,236,.38);}
+      textarea.ct-in{resize:vertical;line-height:1.5;}
+      .ct-lab{display:flex;flex-direction:column;gap:2px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#C9B680;}
+      .ct-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 36px;}
+      .ct-chk{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:1px 0 0;flex:none;border:1.5px solid #C9B680;cursor:pointer;display:grid;place-content:center;}
+      .ct-chk:checked{background:#C9B680;}
+      .ct-chk:checked::after{content:"✓";color:#2E3034;font-size:13px;font-weight:700;}
+      .ct-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(69,73,78,.25);border:1px solid rgba(69,73,78,.25);}
+      .ct-card{background:#F3F1EC;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:14px;min-width:0;}
+      @media (max-width:900px){
+        .ct-row > *{grid-column:1 / -1 !important;}
+        .ct-two,.ct-cards{grid-template-columns:1fr;}
+        .ct-sticky{position:static !important;}
+      }
+    </style>
+
+    <nav style="position:fixed;right:0;top:0;bottom:0;width:200px;z-index:30;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 24px;background:rgba(243,241,236,.94);border-left:1px solid rgba(69,73,78,.12);">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#45494E;margin-bottom:12px;">In questa pagina</div>
+      <sc-for list="{{ ctAnchors }}" as="n" hint-placeholder-count="3">
+        <button sc-camel-on-click="{{ n.onClick }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px;font-weight:{{ n.weight }};color:{{ n.color }};transition:color .3s;">
+          <span style="width:14px;height:14px;flex:none;background:{{ n.dot }};transform:scale({{ n.dotScale }});transition:transform .5s cubic-bezier(.3,1.6,.5,1), background .3s;"></span>{{ n.label }}
+        </button>
+      </sc-for>
+    </nav>
+
+    <div style="padding-right:200px;">
+
+    <!-- 01 Hero compatta -->
+    <section id="ct-top" data-screen-label="Contatti · Hero" style="display:none;background:#F3F1EC;color:#45494E;padding:clamp(16px,2vw,28px);">
+      <div style="position:relative;container-type:inline-size;width:100%;aspect-ratio:1618 / 1000;max-height:min(62vh,660px);margin:0 auto;max-width:calc(min(62vh,660px) * 1.618);">
+        <div style="position:absolute;left:0%;top:0%;width:61.805%;height:100%;padding:6px;box-sizing:border-box;"><div style="position:relative;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,2cqw,32px);box-sizing:border-box;">
+          <div style="display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;animation:mrFade .8s ease .1s both;"><span style="width:12px;height:12px;background:#45494E;"></span><span>Fondazione Meriggio · Villa Meriggio</span></div>
+          <div style="display:flex;flex-direction:column;gap:clamp(12px,1.6cqw,24px);">
+            <h1 style="margin:0;font-size:clamp(32px,8cqw,156px);line-height:.88;font-weight:600;font-stretch:118%;letter-spacing:-.045em;"><span style="display:block;overflow:hidden;padding-bottom:.1em;"><span style="display:block;animation:mrRise 1s cubic-bezier(.2,.8,.2,1) .15s both;">Contatti</span></span></h1>
+            <p style="margin:0;max-width:30em;font-size:clamp(13px,1.35cqw,20px);line-height:1.5;animation:mrFade 1s ease .6s both;">Il primo passo è incontrarsi. Scrivici per una visita, un evento, un progetto o semplicemente per conoscerci meglio.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;animation:mrFade 1s ease .8s both;">
+              <button sc-camel-on-click="{{ ctToForm }}" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px;background:#2E3034;color:#F3F1EC;padding:clamp(10px,1.1cqw,16px) clamp(14px,1.5cqw,24px);font-size:clamp(11px,.95cqw,14px);font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:background .3s, color .3s;" style-hover="background:#C9B680;color:#2E3034">Scrivici ↓</button>
+              <button sc-camel-on-click="{{ ctToDove }}" style="all:unset;cursor:pointer;font-size:clamp(11px,.95cqw,14px);font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid currentColor;padding-bottom:3px;">Dove siamo →</button>
+            </div>
+          </div>
+        </div></div>
+        <div style="position:absolute;left:61.805%;top:0%;width:38.195%;height:61.80%;padding:6px;box-sizing:border-box;"><div data-reveal="clip" style="position:relative;width:100%;height:100%;overflow:hidden;background:#2E3034;"><img src="assets/img/villa-meriggio-03.jpg" alt="Villa Meriggio" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div></div>
+        <div style="position:absolute;left:76.391%;top:61.80%;width:23.609%;height:38.20%;padding:6px;box-sizing:border-box;"><div data-reveal="clip" data-delay="150" style="position:relative;width:100%;height:100%;overflow:hidden;background:#2E3034;"><img src="assets/img/VMG-7298.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div></div>
+        <div style="position:absolute;left:61.805%;top:76.40%;width:14.586%;height:23.60%;padding:6px;box-sizing:border-box;"><div data-reveal="pop" data-delay="300" style="width:100%;height:100%;background:#092339;color:#8BFDC3;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(8px,1cqw,14px);box-sizing:border-box;transform-origin:top right;"><span style="font-size:clamp(8px,.75cqw,12px);font-weight:600;letter-spacing:.1em;text-transform:uppercase;">Telefono</span><span style="font-size:clamp(9px,1.05cqw,17px);line-height:1.15;font-weight:600;">+39 045 4500589</span></div></div>
+        <div style="position:absolute;left:61.805%;top:61.80%;width:14.586%;height:14.60%;padding:6px;box-sizing:border-box;"><div data-reveal="pop" data-delay="420" style="width:100%;height:100%;background:#C9B680;color:#2E3034;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(8px,1cqw,14px);box-sizing:border-box;transform-origin:bottom right;"><span style="font-size:clamp(8px,.75cqw,12px);font-weight:600;letter-spacing:.1em;text-transform:uppercase;">Dove</span><span style="font-size:clamp(9px,1cqw,16px);line-height:1.1;font-weight:600;">Valeggio sul Mincio</span></div></div>
+        <svg sc-camel-view-box="0 0 1618 1000" sc-camel-preserve-aspect-ratio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;" fill="none" stroke-width="2">
+          <path d="M0 1000 A1000 1000 0 0 1 1000 0" stroke="#45494E" sc-camel-path-length="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:mrDraw 1.6s cubic-bezier(.6,0,.2,1) .4s forwards, ctArcOut .9s ease 3.4s forwards;opacity:.5;"></path>
+          <path d="M1000 0 A618 618 0 0 1 1618 618 A382 382 0 0 1 1236 1000 A236 236 0 0 1 1000 764 A146 146 0 0 1 1146 618" stroke="#F3F1EC" sc-camel-path-length="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:mrDraw 1.4s cubic-bezier(.4,0,.2,1) 1.6s forwards, ctArcOut .9s ease 3.4s forwards;"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 02 Scrivici -->
+    <section id="ct-scrivici" data-screen-label="Contatti · Scrivici" style="background:#2E3034;color:#F3F1EC;padding:clamp(64px,8vw,128px) clamp(24px,4vw,64px);">
+      <div class="ct-row" style="align-items:start;row-gap:48px;">
+        <div data-reveal="up" class="ct-sticky" style="grid-column:1 / span 5;position:sticky;top:40px;display:flex;flex-direction:column;gap:22px;">
+          <div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#C9B680;">Contatti</div>
+          <h1 style="margin:0;font-size:clamp(38px,4.4vw,80px);line-height:.95;font-weight:600;font-stretch:115%;letter-spacing:-.03em;text-wrap:balance;">Come possiamo aiutarti?</h1>
+          <p style="margin:0;font-size:16px;line-height:1.55;color:#DADBDC;">Scegli l’argomento: la tua richiesta arriverà direttamente a chi se ne occupa.</p>
+          <div role="tablist" aria-label="Argomento" style="display:flex;flex-direction:column;gap:6px;">
+            <sc-for list="{{ ctTopics }}" as="t" hint-placeholder-count="6">
+              <button role="tab" sc-camel-on-click="{{ t.pick }}" style="all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.ink }};font-size:16px;font-weight:600;transition:background .3s, color .3s, border-color .3s;"><span style="font-size:12px;opacity:.7;">{{ t.n }}</span>{{ t.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div data-reveal="up" data-delay="120" style="grid-column:7 / -1;">
+          <sc-if value="{{ ctSent }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:18px;padding:clamp(24px,3vw,44px);border:1px solid rgba(201,182,128,.5);">
+              <span style="width:44px;height:44px;border-radius:50%;background:#C9B680;color:#2E3034;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;">✓</span>
+              <span style="font-size:clamp(26px,2.4vw,38px);line-height:1.05;font-weight:600;font-stretch:112%;letter-spacing:-.02em;">Grazie, il tuo messaggio è pronto.</span>
+              <span style="font-size:15px;line-height:1.6;color:#DADBDC;">Nel prototipo il modulo non invia dati: nel sito definitivo il messaggio arriverà alla Fondazione, che ti risponderà al più presto.</span>
+              <button sc-camel-on-click="{{ ctReset }}" style="all:unset;cursor:pointer;align-self:flex-start;color:#C9B680;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid currentColor;padding-bottom:3px;">Nuovo messaggio →</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ ctNotSent }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:32px;">
+              <div style="display:flex;flex-direction:column;gap:10px;padding-bottom:22px;border-bottom:1px solid rgba(243,241,236,.2);">
+                <span style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#C9B680;">Argomento</span>
+                <span style="font-size:clamp(24px,2.2vw,36px);line-height:1;font-weight:600;font-stretch:115%;letter-spacing:-.02em;">{{ ctLabel }}</span>
+                <span style="font-size:15px;line-height:1.5;color:#DADBDC;">{{ ctHint }}</span>
+                <sc-if value="{{ ctHasLink }}" hint-placeholder-val="{{ false }}"><button sc-camel-on-click="{{ ctLinkGo }}" style="all:unset;cursor:pointer;align-self:flex-start;margin-top:4px;color:#C9B680;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid currentColor;padding-bottom:3px;">{{ ctLinkLabel }}</button></sc-if>
+              </div>
+              <div class="ct-two">
+                <label class="ct-lab">Nome e cognome *<input id="ct-f-nome" class="ct-in" type="text" autocomplete="name"></label>
+                <label class="ct-lab">Email *<input id="ct-f-email" class="ct-in" type="email" autocomplete="email"></label>
+              </div>
+              <sc-if value="{{ ctExtra }}" hint-placeholder-val="{{ false }}">
+                <div class="ct-two">
+                  <label class="ct-lab">Data o periodo indicativo<input id="ct-f-data" class="ct-in" type="text" placeholder="Es. un sabato di maggio"></label>
+                  <label class="ct-lab">Persone<input id="ct-f-n" class="ct-in" type="number" min="1" inputmode="numeric" placeholder="Numero indicativo"></label>
+                </div>
+              </sc-if>
+              <label class="ct-lab">Messaggio *<textarea id="ct-f-msg" class="ct-in" rows="4" placeholder="Scrivi qui la tua richiesta"></textarea></label>
+              <label style="display:flex;gap:14px;align-items:flex-start;font-size:14px;line-height:1.5;color:#DADBDC;cursor:pointer;"><input id="ct-f-privacy" class="ct-chk" type="checkbox">Ho letto l’informativa privacy e acconsento al trattamento dei dati per ricevere una risposta. *</label>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <span style="font-size:14px;font-weight:600;color:#FFB4A2;min-height:1.2em;">{{ ctErr }}</span>
+                <button sc-camel-on-click="{{ ctSend }}" style="all:unset;cursor:pointer;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:16px;background:#C9B680;color:#2E3034;padding:24px 28px;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:background .3s;" style-hover="background:#F3F1EC">Invia il messaggio <span style="font-size:20px;">→</span></button>
+                <span style="font-size:12px;color:rgba(243,241,236,.5);">* Campi obbligatori.</span>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Dove siamo -->
+    <section id="ct-dove" data-screen-label="Contatti · Dove siamo" style="background:#F3F1EC;color:#45494E;padding:clamp(56px,6vw,96px) clamp(24px,4vw,64px);">
+      <div class="ct-row" style="align-items:end;margin-bottom:clamp(28px,3.5vw,48px);">
+        <div data-reveal="up" style="grid-column:1 / span 7;display:flex;flex-direction:column;gap:18px;">
+          <div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">Dove siamo</div>
+          <h2 style="margin:0;font-size:clamp(34px,3.8vw,66px);line-height:.95;font-weight:600;font-stretch:115%;letter-spacing:-.03em;text-wrap:balance;">Sulle colline della Valle del Mincio.</h2>
+        </div>
+        <p data-reveal="up" data-delay="150" style="grid-column:8 / -1;margin:0;font-size:17px;line-height:1.5;">Via Belvedere Mincio 5<br>37067 Valeggio sul Mincio (VR)</p>
+      </div>
+      <div class="ct-cards" data-reveal="up">
+        <div class="ct-card">
+          <span style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">Fondazione Meriggio</span>
+          <span style="font-size:clamp(20px,1.7vw,28px);font-weight:600;font-stretch:112%;line-height:1.15;">info@fondazionemeriggio.it</span>
+          <span style="font-size:17px;font-weight:600;">+39 045 4500589</span>
+          <span style="font-size:14px;line-height:1.5;color:#6E7176;">Attività, progetti, sostegno e visite guidate.</span>
+        </div>
+        <div class="ct-card">
+          <span style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">Villa Meriggio · Ospitalità</span>
+          <span style="font-size:clamp(20px,1.7vw,28px);font-weight:600;font-stretch:112%;line-height:1.15;">info@villameriggio.it</span>
+          <span style="font-size:14px;line-height:1.5;color:#6E7176;">Eventi aziendali e privati negli spazi della Villa.</span>
+          <button sc-camel-on-click="{{ goOs }}" style="all:unset;cursor:pointer;align-self:flex-start;margin-top:auto;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid currentColor;padding-bottom:3px;">Scopri gli spazi →</button>
+        </div>
+        <div class="ct-card" style="background:#092339;color:#F3F1EC;">
+          <span style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8BFDC3;">Come arrivare</span>
+          <span style="font-size:clamp(20px,1.7vw,28px);font-weight:600;font-stretch:112%;line-height:1.15;">Valeggio sul Mincio, Verona</span>
+          <span style="font-size:14px;line-height:1.5;color:#DADBDC;">Indicazioni stradali e parcheggio da completare.</span>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Belvedere+Mincio+5+Valeggio+sul+Mincio" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;color:#8BFDC3;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid currentColor;padding-bottom:3px;">Apri in Google Maps ↗</a>
+        </div>
+      </div>
+      <p style="margin:24px 0 0;font-size:12px;line-height:1.6;color:#8A8C8F;">Fondazione Meriggio ETS · Cod. Fiscale 93316650238 · RUNTS – Repertorio n. 141270</p>
+    </section>
+
+    <!-- Newsletter -->
+    <section data-screen-label="Contatti · Newsletter" style="background:#FF6D04;color:#04141E;padding:clamp(40px,5vw,72px) clamp(24px,4vw,64px);">
+      <div data-reveal="up" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center;">
+        <div style="grid-column:1 / span 6;display:flex;flex-direction:column;gap:12px;">
+          <div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">Newsletter</div>
+          <div style="font-size:clamp(28px,3.2vw,56px);line-height:.98;font-weight:600;font-stretch:118%;letter-spacing:-.03em;text-wrap:balance;">Il programma del Meriggio, ogni mese nella tua casella.</div>
+        </div>
+        <div style="grid-column:8 / -1;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;border:1.5px solid #04141E;">
+            <input type="email" placeholder="La tua email" aria-label="Email" style="flex:1;min-width:0;border:0;outline:0;background:transparent;padding:18px 20px;font:inherit;font-size:16px;color:#04141E;">
+            <button sc-camel-on-click="{{ nlSubmit }}" style="all:unset;cursor:pointer;background:#04141E;color:#FFFFFF;padding:18px 26px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:background .3s;" style-hover="background:#002FA7">{{ nlLabel }}</button>
+          </div>
+          <span style="font-size:12px;">Iscrivendoti accetti la privacy policy. Puoi cancellarti in ogni momento.</span>
+        </div>
+      </div>
+    </section>
+    </div>
+  </sc-if>
+
   <!-- Fondazione: unisciti + newsletter -->
   <sc-if value="{{ isFond }}" hint-placeholder-val="{{ false }}">
     <div style="padding-right:200px;">
@@ -2534,7 +2698,7 @@ a:hover{color:#9C8752;}
 </x-dc>
 <script type="text/x-dc" data-dc-script="" data-props="{&quot;heroColor&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Blu Klein&quot;,&quot;Petrol&quot;],&quot;default&quot;:&quot;Blu Klein&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;photoFilter&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Colore&quot;,&quot;Antracite&quot;],&quot;default&quot;:&quot;Colore&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
-  state = { page: 'arte', menu: false, active: 'manifesto', hov: null, row: null, acc: 0, pacc: null, ev: null, tr: null, pop: null, amb: 0, evY: 'Tutti', pev: null, esp: 0, espEd: 0, espFade: false, prCat: 'tutti', prDet: null, prFade: false, cmV: 0, cmFade: false, cmSup: false, cmForm: false, cmSent: false, cmErr: '', osF: 'tutti', osFade: false, osView: 'cat', osDet: null, osSent: false, osErr: '', pgEmpty: false, pgToast: '', pgNl: false, pgNlErr: '', arView: 'opere', arY: 'Tutti', arDet: null };
+  state = { page: 'arte', menu: false, active: 'manifesto', hov: null, row: null, acc: 0, pacc: null, ev: null, tr: null, pop: null, amb: 0, evY: 'Tutti', pev: null, esp: 0, espEd: 0, espFade: false, prCat: 'tutti', prDet: null, prFade: false, cmV: 0, cmFade: false, cmSup: false, cmForm: false, cmSent: false, cmErr: '', osF: 'tutti', osFade: false, osView: 'cat', osDet: null, osSent: false, osErr: '', pgEmpty: false, pgToast: '', pgNl: false, pgNlErr: '', arView: 'opere', arY: 'Tutti', arDet: null, ctT: new URLSearchParams(window.location.search).get('t') || 'info', ctSent: false, ctErr: '' };
 
   autoAdvance() {
     const st = document.getElementById('home-stage');
@@ -2587,8 +2751,8 @@ class Component extends DCLogic {
         const cap = el.querySelector('[data-grow-cap]'), c = cl((p - .6) / .3);
         if (cap) { cap.style.opacity = c; cap.style.transform = 'translateY(' + (1 - c) * 40 + 'px)'; }
       });
-      if (this.state.page !== 'fondazione' && this.state.page !== 'esperienze' && this.state.page !== 'progetti' && this.state.page !== 'community' && this.state.page !== 'ospitalita' && this.state.page !== 'programmazione' && this.state.page !== 'arte') return;
-      const ids = this.state.page === 'arte' ? ['ar-top', 'ar-valori', 'ar-collezione', 'ar-eventi', 'ar-progetti', 'ar-visite'] : this.state.page === 'programmazione' ? ['pg-top', 'pg-programma', 'pg-archivio', 'pg-newsletter'] : this.state.page === 'ospitalita' ? ['os-top', 'os-villa', 'os-spazi', 'os-evento'] : this.state.page === 'community' ? ['cm-amici', 'cm-sostegno', 'cm-progetti', 'cm-chiusura'] : this.state.page === 'progetti' ? ['pr-top', 'pr-evidenza', 'pr-archivio', 'pr-patrimonio', 'pr-collab', 'pr-chiusura'] : this.state.page === 'esperienze' ? ['esp-top', 'esp-villa', 'esp-cartelle', 'esp-forme', 'esp-prossimo'] : ['manifesto', 'chi-siamo', 'ambiti', 'colloqui', 'amici', 'progetti-fond', 'eventi-passati', 'filosofia', 'la-villa'];
+      if (this.state.page !== 'fondazione' && this.state.page !== 'esperienze' && this.state.page !== 'progetti' && this.state.page !== 'community' && this.state.page !== 'ospitalita' && this.state.page !== 'programmazione' && this.state.page !== 'arte' && this.state.page !== 'contatti') return;
+      const ids = this.state.page === 'contatti' ? ['ct-scrivici', 'ct-dove'] : this.state.page === 'arte' ? ['ar-top', 'ar-valori', 'ar-collezione', 'ar-eventi', 'ar-progetti', 'ar-visite'] : this.state.page === 'programmazione' ? ['pg-top', 'pg-programma', 'pg-archivio', 'pg-newsletter'] : this.state.page === 'ospitalita' ? ['os-top', 'os-villa', 'os-spazi', 'os-evento'] : this.state.page === 'community' ? ['cm-amici', 'cm-sostegno', 'cm-progetti', 'cm-chiusura'] : this.state.page === 'progetti' ? ['pr-top', 'pr-evidenza', 'pr-archivio', 'pr-patrimonio', 'pr-collab', 'pr-chiusura'] : this.state.page === 'esperienze' ? ['esp-top', 'esp-villa', 'esp-cartelle', 'esp-forme', 'esp-prossimo'] : ['manifesto', 'chi-siamo', 'ambiti', 'colloqui', 'amici', 'progetti-fond', 'eventi-passati', 'filosofia', 'la-villa'];
       let cur = ids[0];
       for (const id of ids) {
         const el = document.getElementById(id);
@@ -2691,7 +2855,7 @@ class Component extends DCLogic {
       ['Progetti & Collaborazioni', 'assets/img/menu/meriggio-menu-progetti-collaborazioni.jpg', 'd', 'progetti', '50% 50%', C.turchese],
       ['Community & Sostegno', 'assets/img/menu/meriggio-menu-community.jpg', 'e', 'community', '50% 50%', C.lime],
       ['Ospitalità', 'assets/img/menu/meriggio-menu-ospitalita.jpg', 'f', 'ospitalita', '50% 50%', C.perla],
-      ['Contattaci', 'assets/img/menu/meriggio-menu-contattaci.jpg', 'g', null, '50% 50%', C.menta]
+      ['Contattaci', 'assets/img/menu/meriggio-menu-contattaci.jpg', 'g', 'contatti', '50% 50%', C.menta]
     ];
     const tiles = T.map(([label, img, area, target, pos, c]) => {
       const on = hov === area, L = this.look(mode, area === 'c' ? { bg: pop, ink: '#FFFFFF' } : c, on);
@@ -2780,7 +2944,7 @@ class Component extends DCLogic {
     const espI = this.state.esp || 0, espC = ESP[espI], espEI = Math.min(this.state.espEd || 0, espC.eds.length - 1), espE = espC.eds[espEI];
     const goHomeAt = id => this.go('home', id);
     const goFondAt = id => this.go('fondazione', id);
-    const espNav = { prog: () => this.go('programmazione'), community: () => this.go('community'), contatti: () => goHomeAt('contatti'), progetti: () => this.go('progetti') };
+    const espNav = { prog: () => this.go('programmazione'), community: () => this.go('community'), contatti: () => goCt('info')(), progetti: () => this.go('progetti') };
     const PRC = {
       arte: { label: 'Arte e progetti espositivi', bg: '#FF6D04', ink: '#04141E' },
       cinema: { label: 'Cinema e audiovisivo', bg: '#092339', ink: '#8BFDC3' },
@@ -2915,6 +3079,16 @@ class Component extends DCLogic {
     const arDA = arDet ? arA(arDet.k === 'a' ? arDet.id : (arDO ? arDO.a : '')) : null;
     const arOpenO = id => () => this.setState({ arDet: { k: 'o', id } });
     const arOpenA = id => () => this.setState({ arDet: { k: 'a', id } });
+    const CTT = [
+      { id: 'info', label: 'Informazioni generali', hint: 'Domande sulla Fondazione, sulle attività o sulla Villa.', extra: false, link: '' },
+      { id: 'visite', label: 'Visite guidate', hint: 'Indicaci il periodo che preferisci e quante persone sarete: ti segnaleremo le prossime aperture.', extra: true, link: '' },
+      { id: 'eventi', label: 'Eventi e ospitalità', hint: 'Per gli spazi della Villa puoi anche usare il modulo dedicato, con la scelta della sala.', extra: true, link: 'os' },
+      { id: 'sostegno', label: 'Sostenere la Fondazione', hint: 'Raccontaci come vorresti contribuire: ti ricontatteremo per definire insieme le modalità.', extra: false, link: '' },
+      { id: 'progetto', label: 'Proporre un progetto', hint: 'Per candidare un progetto c’è un modulo dedicato, con ambito e descrizione della proposta.', extra: false, link: 'cm' },
+      { id: 'altro', label: 'Altro', hint: 'Scrivici liberamente: indirizzeremo la tua richiesta alla persona giusta.', extra: false, link: '' }
+    ];
+    const ctT = this.state.ctT || 'info', ctC = CTT.find(t => t.id === ctT) || CTT[0];
+    const goCt = t => () => { if (page === 'contatti') { this.setState({ ctT: t || 'info', ctSent: false, ctErr: '' }); this.scrollToId('ct-scrivici'); return; } window.location.href = 'contatti.html?t=' + (t || 'info'); };
     const osAskFor = name => { this.setState({ osDet: null }); setTimeout(() => { this.scrollToId('os-evento'); const el = document.getElementById('os-f-spazio'); if (el && name) el.value = name; }, 120); };
     const ph = tr ? tr.phase : 0;
     return {
@@ -2929,7 +3103,7 @@ class Component extends DCLogic {
       isEsp: page === 'esperienze', espTabBg: page === 'esperienze' ? '#45494E' : 'transparent', espTabFg: page === 'esperienze' ? '#F3F1EC' : '#45494E',
       goEsp: () => this.go('esperienze'),
       toEspFolders: () => this.scrollToId('esp-cartelle'),
-      goPercorsi: () => goHomeAt('esp-arrivo'), goVisite: () => goHomeAt('contatti'), goFilosofia: () => goFondAt('filosofia'),
+      goPercorsi: () => goHomeAt('esp-arrivo'), goVisite: goCt('visite'), goFilosofia: () => goFondAt('filosofia'),
       goArchivio: () => goFondAt('eventi-passati'), goProgrammazione: () => this.go('programmazione'), goCommunity: () => this.go('community'),
       espTabs: ESP.map((e, i) => ({ n: e.n, cat: e.cat, name: e.name, bg: e.bg, ink: e.ink, h: i === espI ? 'clamp(104px,9vw,128px)' : 'clamp(84px,7vw,100px)', filter: i === espI ? 'none' : 'saturate(.75) brightness(.97)', pick: () => { if (i === this.state.esp) return; this.setState({ espFade: true }); setTimeout(() => this.setState({ esp: i, espEd: 0, espFade: false }), 230); } })),
       espBg: espC.bg, espInk: espC.ink, espAcc: espC.acc, espN: espC.n, espCat: espC.cat, espName: espC.name, espClaim: espC.claim, espText: espC.text, espImg: espC.img, espCta: espC.cta, espCtx: espC.ctx, espCtxGo: espNav[espC.go],
@@ -2949,6 +3123,16 @@ class Component extends DCLogic {
       goPg: () => this.go('programmazione'),
       isAr: page === 'arte', arTabBg: page === 'arte' ? '#45494E' : 'transparent', arTabFg: page === 'arte' ? '#F3F1EC' : '#45494E',
       goAr: () => this.go('arte'),
+      isCt: page === 'contatti', ctTabBg: page === 'contatti' ? '#45494E' : 'transparent', ctTabFg: page === 'contatti' ? '#F3F1EC' : '#45494E',
+      goCtPage: goCt('info'),
+      ctAnchors: [['ct-scrivici', 'Scrivici'], ['ct-dove', 'Dove siamo']].map(([id, label]) => ({ label, color: id === active ? '#2E3034' : '#8A8C8F', weight: id === active ? 600 : 500, dot: id === active ? '#C9B680' : 'rgba(69,73,78,.25)', dotScale: id === active ? 1 : .45, onClick: () => this.scrollToId(id) })),
+      ctToForm: () => this.scrollToId('ct-scrivici'), ctToDove: () => this.scrollToId('ct-dove'),
+      ctTopics: CTT.map((t, i) => ({ label: t.label, n: '0' + (i + 1), bg: t.id === ctT ? '#C9B680' : 'transparent', ink: t.id === ctT ? '#2E3034' : '#F3F1EC', bd: t.id === ctT ? '#C9B680' : 'rgba(243,241,236,.25)', pick: () => this.setState({ ctT: t.id, ctErr: '' }) })),
+      ctLabel: ctC.label, ctHint: ctC.hint, ctExtra: ctC.extra, ctHasLink: !!ctC.link, ctLinkLabel: ctC.link === 'os' ? 'Vai al modulo Ospitalità →' : 'Vai al modulo per i progetti →',
+      ctLinkGo: () => { if (ctC.link === 'os') { this.go('ospitalita', 'os-evento'); } else { this.go('community'); this.setState({ cmForm: true, cmSent: false }); } },
+      ctSent: !!this.state.ctSent, ctNotSent: !this.state.ctSent, ctErr: this.state.ctErr || '',
+      ctSend: () => { const v = id => { const el = document.getElementById(id); return el ? (el.type === 'checkbox' ? el.checked : el.value.trim()) : ''; }; if (!v('ct-f-nome') || !v('ct-f-email') || !v('ct-f-msg')) return this.setState({ ctErr: 'Compila i campi obbligatori.' }); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('ct-f-email'))) return this.setState({ ctErr: 'Controlla l’indirizzo email.' }); if (!v('ct-f-privacy')) return this.setState({ ctErr: 'Serve il consenso privacy per inviare il messaggio.' }); this.setState({ ctSent: true, ctErr: '' }); },
+      ctReset: () => this.setState({ ctSent: false }),
       arAnchors: [['ar-top', 'Introduzione'], ['ar-valori', 'Perché l’arte'], ['ar-collezione', 'La collezione'], ['ar-eventi', 'Eventi d’arte'], ['ar-progetti', 'Progetti'], ['ar-visite', 'Visite guidate']].map(([id, label]) => ({ label, color: id === active ? '#2E3034' : '#8A8C8F', weight: id === active ? 600 : 500, dot: id === active ? '#C9B680' : 'rgba(69,73,78,.25)', dotScale: id === active ? 1 : .45, onClick: () => this.scrollToId(id) })),
       arIRil: ARI.rilievo, arICap: ARI.cappella, arIVis1: ARI.visite1, arIVis2: ARI.visite2, arToColl: () => this.scrollToId('ar-collezione'), arToEv: () => this.scrollToId('ar-eventi'), arToVisite: () => this.scrollToId('ar-visite'),
       arNO: ARO.length, arNA: ARA.length,
@@ -2969,7 +3153,7 @@ class Component extends DCLogic {
       arDWorks: arDA ? ARO.filter(o => o.a === arDA.id).map(o => ({ t: o.title, y: o.year || '—', cur: arDO && o.id === arDO.id ? '#C9B680' : 'transparent', open: arOpenO(o.id) })) : [],
       arDCount: arDA ? ARO.filter(o => o.a === arDA.id).length + ' in collezione' : '',
       arDEv: arDA ? ARE.filter(e => arDA.ev.includes(e.id)).map(e => ({ date: e.date, title: e.title })) : [], arDHasEv: !!(arDA && arDA.ev.length),
-      arGoVisita: () => goHomeAt('contatti'), arGoProg: () => this.go('programmazione'), arGoFil: () => goFondAt('filosofia'), arGoProgetti: () => this.go('progetti'),
+      arGoVisita: goCt('visite'), arGoProg: () => this.go('programmazione'), arGoFil: () => goFondAt('filosofia'), arGoProgetti: () => this.go('progetti'),
       arNext: () => pgToast('Il percorso Natura sarà sviluppato con la stessa struttura.'), arNext2: () => pgToast('Il percorso Persone sarà sviluppato con la stessa struttura.'), arBack: () => goHomeAt('esp-arrivo'),
       pgAnchors: [['pg-top', 'Introduzione'], ['pg-programma', 'In programma'], ['pg-archivio', 'L’archivio del Meriggio'], ['pg-newsletter', 'Newsletter']].map(([id, label]) => ({ label, color: id === active ? '#2E3034' : '#8A8C8F', weight: id === active ? 600 : 500, dot: id === active ? '#C9B680' : 'rgba(69,73,78,.25)', dotScale: id === active ? 1 : .45, onClick: () => this.scrollToId(id) })),
       pgToProg: () => this.scrollToId('pg-programma'), pgToArch: () => this.scrollToId('pg-archivio'), pgToNl: () => this.scrollToId('pg-newsletter'),
@@ -3017,7 +3201,7 @@ class Component extends DCLogic {
       prOp: this.state.prFade ? 0 : 1, prY: this.state.prFade ? '14px' : '0px',
       prItems: prList.map((p, i) => ({ ...p, ...roleSt(p.role), cat: PRC[p.cat].label, bg: PRC[p.cat].bg, ink: PRC[p.cat].ink, num: String(i + 1).padStart(2, '0'), desc: p.desc, open: prOpen(p.id) })),
       prOpenCappella: prOpen('cappella'), prOpenUrano: prOpen('urano'), prOpenFaggin: prOpen('faggin'),
-      prGoContatti: () => goHomeAt('contatti'),
+      prGoContatti: goCt('info'),
       prDetOn: !!prD, prClose: () => this.setState({ prDet: null }),
       prDBg: prD ? PRC[prD.cat].bg : '#2E3034', prDInk: prD ? PRC[prD.cat].ink : '#F3F1EC', prDCat: prD ? PRC[prD.cat].label : '', prDShort: prD ? prD.short : '',
       prDRole: prD ? prD.role : '', prDYear: prD ? prD.year : '', prDTitle: prD ? prD.title : '', prDSub: prD ? prD.sub : '', prDDesc: prD ? prD.desc : '', prDContrib: prD ? prD.contrib : '', prDPartners: prD ? prD.partners : '', prDMat: prD ? prD.mat : '',
@@ -3042,7 +3226,7 @@ class Component extends DCLogic {
       expLines: [{ pre: 'Arrivare, scoprire, tornare.', end: '' }, { pre: 'Al Meriggio tutto è', end: '1' }].map(x => ({ ...x, pop, pen: popName === 'Petrol' ? 'oklch(0.82 0.1 200)' : 'oklch(0.78 0.13 265)' })),
       popOpts: Object.keys(POP).map(k => ({ label: k, hex: POP[k], bg: k === popName ? POP[k] : 'transparent', fg: k === popName ? '#FFFFFF' : '#45494E', pick: () => this.setState({ pop: k }) })),
       stmtWords: 'Rendere la cultura accessibile, la bellezza condivisa, il sapere un’occasione di incontro.'.split(' '),
-      footerPadRight: (page === 'fondazione' || page === 'esperienze' || page === 'progetti' || page === 'community' || page === 'ospitalita' || page === 'programmazione' || page === 'arte') ? '200px' : '0',
+      footerPadRight: (page === 'fondazione' || page === 'esperienze' || page === 'progetti' || page === 'community' || page === 'ospitalita' || page === 'programmazione' || page === 'arte' || page === 'contatti') ? '200px' : '0',
       espAnchors: [['esp-top', 'Introduzione'], ['esp-villa', 'Scoprire la Villa'], ['esp-cartelle', 'Le esperienze'], ['esp-forme', 'Altre forme di incontro'], ['esp-prossimo', 'Il prossimo incontro']].map(([id, label]) => ({ label, color: id === active ? '#2E3034' : '#8A8C8F', weight: id === active ? 600 : 500, dot: id === active ? '#C9B680' : 'rgba(69,73,78,.25)', dotScale: id === active ? 1 : .45, onClick: () => this.scrollToId(id) })),
       goHome: () => this.go('home'), goFond: () => this.go('fondazione'),
       openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
